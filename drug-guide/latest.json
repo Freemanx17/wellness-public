@@ -1,0 +1,12 @@
+{
+ "schema": 1,
+ "version": "2026.12.05",
+ "date": "2026-12-05",
+ "count": 1033,
+ "url": "drug-guide.json",
+ "sha256": "7ab324e93f8c37e4b0ced397c778ce7bf9bd95908c6adff9b5bab482d4c0faa3",
+ "bytes": 1364937,
+ "minAppVersion": "1.0.0",
+ "signature": null,
+ "signatureAlgorithm": "ECDSA-P256-SHA256 (IEEE-P1363) over the UTF-8 bytes of the string  \"<version>|<sha256>\""
+}

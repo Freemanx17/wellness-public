@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness — Privacy Policy | سياسة الخصوصية | Politique de confidentialité</title>
+    <meta name="description" content="Wellness Medication & Care Companion Privacy Policy — 100% local on-device storage, zero tracking, full user data control.">
+    <style>
+        :root {
+            --bg: #eef1f6;
+            --surface: #ffffff;
+            --subtle: #f5f7fb;
+            --border: rgba(15, 23, 42, 0.1);
+            --text: #0f172a;
+            --muted: #475569;
+            --primary: #4f46e5;
+            --primary-soft: rgba(79, 70, 229, 0.1);
+            --warn-bg: #fffbeb;
+            --warn-border: #fde68a;
+            --warn-text: #92400e;
+            --ok-bg: #ecfdf5;
+            --ok-border: #a7f3d0;
+            --ok-text: #065f46;
+            --shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f172a;
+                --surface: #1e293b;
+                --subtle: #162032;
+                --border: rgba(248, 250, 252, 0.12);
+                --text: #f8fafc;
+                --muted: #cbd5e1;
+                --primary: #818cf8;
+                --primary-soft: rgba(129, 140, 248, 0.16);
+                --warn-bg: rgba(245, 158, 11, 0.14);
+                --warn-border: rgba(251, 191, 36, 0.35);
+                --warn-text: #fde68a;
+                --ok-bg: rgba(16, 185, 129, 0.14);
+                --ok-border: rgba(52, 211, 153, 0.35);
+                --ok-text: #a7f3d0;
+                --shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        .wrap {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 20px 16px 48px;
+        }
+        header {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 18px 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--primary);
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .brand-title {
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+        }
+        .brand-sub {
+            margin: 2px 0 0;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+        .lang-switch {
+            display: inline-flex;
+            gap: 6px;
+            background: var(--subtle);
+            padding: 4px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+        .lang-btn {
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            min-height: 36px;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .lang-btn[aria-pressed="true"] {
+            background: var(--primary);
+            color: #ffffff;
+        }
+        main {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 24px 22px;
+            box-shadow: var(--shadow);
+        }
+        .policy-section[hidden] {
+            display: none;
+        }
+        h1 {
+            margin: 0 0 6px;
+            font-size: 1.5rem;
+            line-height: 1.3;
+        }
+        .meta {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin: 0 0 18px;
+        }
+        .callout {
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin: 16px 0;
+            font-size: 0.94rem;
+        }
+        .callout-ok {
+            background: var(--ok-bg);
+            border: 1px solid var(--ok-border);
+            color: var(--ok-text);
+        }
+        .callout-warn {
+            background: var(--warn-bg);
+            border: 1px solid var(--warn-border);
+            color: var(--warn-text);
+        }
+        h2 {
+            margin: 24px 0 8px;
+            font-size: 1.08rem;
+            color: var(--primary);
+        }
+        p {
+            margin: 0 0 10px;
+            font-size: 0.96rem;
+        }
+        ul {
+            margin: 6px 0 12px;
+            padding-inline-start: 20px;
+        }
+        li {
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.88em;
+            background: var(--subtle);
+            padding: 2px 6px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+        a {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .contact-card {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 16px;
+            background: var(--subtle);
+            border: 1px solid var(--border);
+        }
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+        @media (max-width: 520px) {
+            main { padding: 20px 16px; }
+            header { padding: 14px 16px; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <div class="brand">
+            <div class="logo" aria-hidden="true">W</div>
+            <div>
+                <p class="brand-title">WELLNESS</p>
+                <p class="brand-sub" id="hdr-sub">سياسة الخصوصية · Privacy Policy</p>
+            </div>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn" data-lang-btn="ar" aria-pressed="true">AR</button>
+            <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="false">FR</button>
+            <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ARABIC (Default) -->
+        <section class="policy-section" data-lang="ar" lang="ar" dir="rtl">
+            <h1>سياسة الخصوصية — تطبيق Wellness</h1>
+            <p class="meta">آخر تحديث: ديسمبر 2026 · ينطبق على تطبيق Wellness لنظام Android والويب</p>
+
+            <div class="callout callout-ok">
+                <strong>الخصوصية أولاً — تخزين محلي 100% على جهازك:</strong>
+                تطبيق Wellness لا ينشئ حسابات مستخدمين، ولا يجمع بياناتك الصحية، ولا يرسلها إلى أي خادم خارجي، ولا يحتوي على إعلانات أو أدوات تتبّع.
+            </div>
+
+            <h2>1. البيانات التي تحفظها وكيف تُخزَّن</h2>
+            <p>جميع المعلومات التي تدخلها في تطبيق Wellness — بما في ذلك أسماء الأدوية وجرعاتها ومواعيدها، سجل الالتزام، المواعيد الطبية، الملاحظات، القياسات الصحية، بطاقة الطوارئ، وصور علب الأدوية — تُخزَّن <strong>محلياً على جهازك فقط</strong> باستخدام:</p>
+            <ul>
+                <li><code>localStorage</code> لإعدادات التطبيق والجدول اليومي وسجلات الجرعات.</li>
+                <li><code>IndexedDB</code> (قواعد البيانات المحلية <code>wellness_db</code> و <code>wellness_media</code> و <code>wellness_drug_guide</code>) لنسخ الأمان المحلية، الصور، ودليل الأدوية دون اتصال بالإنترنت.</li>
+            </ul>
+            <p>لا نجمع ولا نبيع ولا نشارك أي بيانات صحية أو شخصية مع أي جهة خارجية.</p>
+
+            <h2>2. الاتصالات الاختيارية بالإنترنت</h2>
+            <p>يعمل التطبيق بشكل كامل دون إنترنت. ولا تُجرى طلبات شبكة للقراءة فقط إلا في حالتين اختياريتين:</p>
+            <ul>
+                <li><strong>التحقق من تحديثات التطبيق:</strong> قراءة ملف <code>version.json</code> العام للتحقق من توفر إصدار أحدث من التطبيق، دون إرسال أي بيانات تعريفية أو صحية.</li>
+                <li><strong>تحديث دليل الأدوية (اختياري):</strong> تحميل حزمة الدليل الموقّعة رقمياً من <code>drug-guide/latest.json</code> عند تفعيل وحدة دليل الأدوية.</li>
+            </ul>
+
+            <h2>3. النسخ الاحتياطي المشفّر وتصدير التقارير</h2>
+            <p>يمكنك اختيارياً إنشاء كود نسخ احتياطي أو تصدير ملف JSON (مع خيار التشفير بكلمة سر محلياً عبر WebCrypto) أو مشاركة تقرير طبي مع طبيبك. تبقى هذه الملفات تحت سيطرتك الكاملة ولا تُرسل إلا عبر التطبيق الذي تختاره بنفسك.</p>
+
+            <h2>4. الأذونات الاختيارية على الجهاز</h2>
+            <ul>
+                <li><strong>الإشعارات والمنبّهات الدقيقة ومنبّه ملء الشاشة:</strong> تُستخدم حصرياً لتذكيرك بمواعيد أدويتك ومواعيدك الطبية محلياً على جهازك.</li>
+                <li><strong>الكاميرا ومعرض الصور (اختياري):</strong> تُستخدم فقط لمسح باركود/نص علبة الدواء محلياً على الجهاز أو لإرفاق صور لأدويتك وملاحظاتك. لا يتم رفع الصور إلى أي خادم.</li>
+            </ul>
+
+            <h2>5. حقوقك في حذف البيانات</h2>
+            <p>لك كامل الحق والسيطرة على بياناتك في أي وقت:</p>
+            <ul>
+                <li>حذف أي دواء أو ملاحظة أو صورة أو موعد بشكل فردي داخل التطبيق.</li>
+                <li>استخدام خيار <strong>«حذف جميع بياناتي نهائياً»</strong> من <em>الإعدادات ← القفل وبداية العلاج والتخزين</em> (محمي برمز PIN أو كلمة تأكيد) لمسح جميع البيانات المحلية وقواعد <code>IndexedDB</code> فوراً.</li>
+                <li>إزالة التطبيق أو مسح بياناته من إعدادات جهاز Android لحذف جميع البيانات المخزّنة محلياً بشكل كامل.</li>
+            </ul>
+
+            <div class="callout callout-warn">
+                <strong>إخلاء مسؤولية طبي:</strong> تطبيق Wellness أداة شخصية للتذكير والتنظيم فقط، ولا يقدّم تشخيصاً طبياً أو توصيات علاجية، ولا يغني أبداً عن استشارة الطبيب أو الصيدلي المختص.
+            </div>
+
+            <h2>6. التواصل والدعم</h2>
+            <div class="contact-card">
+                <p style="margin:0;">لأي استفسار حول الخصوصية أو الدعم الفني، يمكنك مراسلتنا على البريد الرسمي:</p>
+                <p style="margin:6px 0 0;"><a href="mailto:freedeveloperapp17@gmail.com" dir="ltr">freedeveloperapp17@gmail.com</a></p>
+            </div>
+        </section>
+
+        <!-- FRENCH -->
+        <section class="policy-section" data-lang="fr" lang="fr" dir="ltr" hidden>
+            <h1>Politique de confidentialité — Wellness</h1>
+            <p class="meta">Dernière mise à jour : Décembre 2026 · Applicable à Wellness sur Android et Web</p>
+
+            <div class="callout callout-ok">
+                <strong>Confidentialité d’abord — Stockage 100 % local sur votre appareil :</strong>
+                Wellness ne nécessite aucun compte, ne collecte aucune donnée de santé, ne transmet rien à un serveur externe et ne contient ni publicité ni traceur.
+            </div>
+
+            <h2>1. Stockage local sur votre appareil</h2>
+            <p>Toutes les informations saisies dans Wellness — médicaments, posologies, historique des prises, rendez-vous médicaux, notes, mesures de santé, carte d’urgence et photos — sont conservées <strong>exclusivement sur votre appareil</strong> via :</p>
+            <ul>
+                <li><code>localStorage</code> pour vos préférences, plannings et suivis quotidiens.</li>
+                <li><code>IndexedDB</code> (<code>wellness_db</code>, <code>wellness_media</code> et <code>wellness_drug_guide</code>) pour la copie locale de sécurité, les photos et le guide des médicaments hors ligne.</li>
+            </ul>
+            <p>Nous ne collectons, ne vendons et ne partageons aucune donnée personnelle ou de santé avec des tiers.</p>
+
+            <h2>2. Requêtes réseau optionnelles (lecture seule)</h2>
+            <p>Wellness fonctionne entièrement hors ligne. Deux requêtes réseau en lecture seule peuvent avoir lieu sans envoyer aucune donnée personnelle :</p>
+            <ul>
+                <li><strong>Mises à jour de l’application :</strong> consultation du fichier public <code>version.json</code> pour vérifier si une nouvelle version APK est disponible.</li>
+                <li><strong>Guide des médicaments (optionnel) :</strong> téléchargement du pack signé depuis <code>drug-guide/latest.json</code> uniquement si le module est activé.</li>
+            </ul>
+
+            <h2>3. Sauvegardes chiffrées et exportations</h2>
+            <p>Vous pouvez générer un code de sauvegarde, exporter un fichier JSON (avec chiffrement local par mot de passe en option) ou partager un rapport médical. Ces fichiers sont créés localement et partagés uniquement lorsque vous le décidez.</p>
+
+            <h2>4. Autorisations optionnelles de l’appareil</h2>
+            <ul>
+                <li><strong>Notifications, alarmes exactes et alarme plein écran :</strong> utilisées uniquement pour vos rappels locaux de médicaments et rendez-vous.</li>
+                <li><strong>Appareil photo / Galerie (optionnel) :</strong> utilisés localement pour scanner une boîte de médicament ou joindre des photos à vos fiches. Aucune image n’est envoyée en ligne.</li>
+            </ul>
+
+            <h2>5. Vos droits de suppression des données</h2>
+            <p>Vous gardez le contrôle total de vos données à tout moment :</p>
+            <ul>
+                <li>Supprimez individuellement tout médicament, note, photo ou rendez-vous dans l’application.</li>
+                <li>Utilisez <strong>« Effacer toutes mes données »</strong> dans <em>Paramètres → Verrouillage et stockage</em> (protégé par PIN ou mot de confirmation) pour effacer immédiatement tout <code>localStorage</code> et toutes les bases <code>IndexedDB</code>.</li>
+                <li>Désinstallez l’application ou effacez son stockage dans les paramètres Android pour tout supprimer définitivement.</li>
+            </ul>
+
+            <div class="callout callout-warn">
+                <strong>Avertissement médical :</strong> Wellness est uniquement un outil personnel de rappel et d’organisation. Il ne fournit ni diagnostic ni conseil médical et ne remplace pas un médecin ou un pharmacien.
+            </div>
+
+            <h2>6. Contact et support</h2>
+            <div class="contact-card">
+                <p style="margin:0;">Pour toute question relative à la confidentialité ou au support technique :</p>
+                <p style="margin:6px 0 0;"><a href="mailto:freedeveloperapp17@gmail.com">freedeveloperapp17@gmail.com</a></p>
+            </div>
+        </section>
+
+        <!-- ENGLISH -->
+        <section class="policy-section" data-lang="en" lang="en" dir="ltr" hidden>
+            <h1>Privacy Policy — Wellness</h1>
+            <p class="meta">Last updated: December 2026 · Applies to the Wellness Android &amp; Web application</p>
+
+            <div class="callout callout-ok">
+                <strong>Privacy First — 100% Local On-Device Storage:</strong>
+                Wellness requires no user account, collects zero personal or health data, sends nothing to external servers, and includes no ads or analytics trackers.
+            </div>
+
+            <h2>1. Local On-Device Data Storage</h2>
+            <p>All records you enter in Wellness — including medications, schedules, dose history, medical appointments, notes, health metrics, emergency profile details, and medication photos — are stored <strong>strictly on your device</strong> using:</p>
+            <ul>
+                <li><code>localStorage</code> for preferences, schedules, and daily adherence logs.</li>
+                <li><code>IndexedDB</code> (<code>wellness_db</code>, <code>wellness_media</code>, and <code>wellness_drug_guide</code>) for resilient local mirroring, photos, and the offline drug guide.</li>
+            </ul>
+            <p>We do not collect, sell, transmit, or share your health or personal data with any third party.</p>
+
+            <h2>2. Optional Read-Only Network Requests</h2>
+            <p>Wellness is designed to work completely offline. Only two optional read-only requests are ever made, and neither transmits any personal or health information:</p>
+            <ul>
+                <li><strong>App Update Checks:</strong> fetching the static <code>version.json</code> manifest to check if a newer app release is available.</li>
+                <li><strong>Drug Guide Updates (Optional):</strong> downloading the signed offline drug-guide pack from <code>drug-guide/latest.json</code> when the Drug Guide module is enabled.</li>
+            </ul>
+
+            <h2>3. Optional Encrypted Backups &amp; Exports</h2>
+            <p>You may export backup codes, JSON files (with optional client-side password encryption), or doctor summary reports. All exports are generated locally on your device and are only shared via apps you explicitly choose.</p>
+
+            <h2>4. Optional Device Permissions</h2>
+            <ul>
+                <li><strong>Notifications, Exact Alarms &amp; Full-Screen Intent:</strong> used solely to deliver local medication and appointment reminders on time.</li>
+                <li><strong>Camera &amp; Photo Library (Optional):</strong> used on-device to scan medication packaging or attach photos to your local medication and note records. Photos are never uploaded.</li>
+            </ul>
+
+            <h2>5. Your Data Deletion Rights</h2>
+            <p>You remain in full control of your data at all times:</p>
+            <ul>
+                <li>Delete any individual medication, log, photo, note, or appointment inside the app.</li>
+                <li>Use <strong>“Delete All Data”</strong> under <em>Settings → Lock, Treatment Start &amp; Storage</em> (protected by your active PIN or explicit confirmation keyword) to erase all local storage and <code>IndexedDB</code> databases immediately.</li>
+                <li>Uninstall the app or clear its storage in Android Settings to remove 100% of on-device data.</li>
+            </ul>
+
+            <div class="callout callout-warn">
+                <strong>Medical Disclaimer:</strong> Wellness is a personal organization and reminder companion only. It does not provide medical diagnosis, dosing advice, or treatment recommendations, and never replaces a qualified physician or pharmacist.
+            </div>
+
+            <h2>6. Contact &amp; Support</h2>
+            <div class="contact-card">
+                <p style="margin:0;">For privacy questions, support requests, or feedback, contact us at:</p>
+                <p style="margin:6px 0 0;"><a href="mailto:freedeveloperapp17@gmail.com">freedeveloperapp17@gmail.com</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Wellness — Medication &amp; Care Companion · <a href="mailto:freedeveloperapp17@gmail.com">freedeveloperapp17@gmail.com</a></p>
+    </footer>
+</div>
+
+<script>
+(function () {
+    var SUPPORTED = ['ar', 'fr', 'en'];
+    var SUBTITLES = {
+        ar: 'سياسة الخصوصية · تخزين محلي آمن',
+        fr: 'Politique de confidentialité · 100 % local',
+        en: 'Privacy Policy · 100% On-Device'
+    };
+
+    function applyLang(lang) {
+        var code = SUPPORTED.indexOf(lang) >= 0 ? lang : 'ar';
+        document.documentElement.lang = code;
+        document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+        var sub = document.getElementById('hdr-sub');
+        if (sub) sub.textContent = SUBTITLES[code];
+        document.querySelectorAll('.policy-section').forEach(function (sec) {
+            sec.hidden = sec.getAttribute('data-lang') !== code;
+        });
+        document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+            btn.setAttribute('aria-pressed', String(btn.getAttribute('data-lang-btn') === code));
+        });
+    }
+
+    document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            applyLang(btn.getAttribute('data-lang-btn'));
+        });
+    });
+
+    var initial = 'ar';
+    try {
+        var params = new URLSearchParams(window.location.search);
+        var q = (params.get('lang') || '').toLowerCase();
+        if (SUPPORTED.indexOf(q) >= 0) initial = q;
+    } catch (e) {}
+    applyLang(initial);
+})();
+</script>
+</body>
+</html>
