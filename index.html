@@ -1,169 +1,346 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme-mode="system" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wellness — Medication &amp; Care Companion | تطبيق Wellness</title>
-    <meta name="description" content="Wellness is a free, 100% local on-device Android companion for organizing medication schedules, offline prescriptions (Ordonnance), and care reminders.">
+    <meta name="description" content="Wellness is a free, 100% offline Android companion for reliable full-screen dose alarms, local drug guide, health vitals, appointments, and private on-device records.">
     <meta property="og:title" content="Wellness — Medication &amp; Care Companion">
-    <meta property="og:description" content="Free, 100% private on-device Android app for daily medication reminders, offline prescriptions (Ordonnance), and health care schedules.">
+    <meta property="og:description" content="Free, 100% private on-device Android app for reliable dose alarms, offline drug guide, vitals tracking, and daily care.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://freemanx17.github.io/wellness-public/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('wellness_site_theme') || 'system';
+                var mode = (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'system') ? savedTheme : 'system';
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var resolved = mode === 'system' ? (prefersDark ? 'dark' : 'light') : mode;
+                var root = document.documentElement;
+                root.setAttribute('data-theme-mode', mode);
+                root.setAttribute('data-theme', resolved);
+                root.classList.toggle('dark', resolved === 'dark');
+
+                var params = new URLSearchParams(window.location.search);
+                var qLang = (params.get('lang') || '').toLowerCase();
+                var sLang = localStorage.getItem('wellness_site_lang') || '';
+                var lang = ['ar', 'fr', 'en'].indexOf(qLang) >= 0 ? qLang : (['ar', 'fr', 'en'].indexOf(sLang) >= 0 ? sLang : 'ar');
+                root.lang = lang;
+                root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            } catch (e) {}
+        })();
+    </script>
     <style>
         :root {
-            --bg: #eef1f6;
-            --surface: #ffffff;
-            --subtle: #f5f7fb;
-            --border: rgba(15, 23, 42, 0.1);
-            --text: #0f172a;
-            --muted: #475569;
-            --primary: #4f46e5;
-            --primary-hover: #4338ca;
-            --primary-soft: rgba(79, 70, 229, 0.1);
-            --ok: #059669;
-            --ok-soft: rgba(5, 150, 105, 0.12);
-            --shadow: 0 14px 36px -14px rgba(15, 23, 42, 0.14);
+            --bg-app: #eef2f7;
+            --bg-surface: #f4f7fb;
+            --bg-elevated: #f8fafd;
+            --bg-subtle: #e5ebf3;
+            --bg-glass: rgba(244, 247, 251, 0.78);
+            --border-subtle: rgba(148, 163, 184, 0.28);
+            --border-highlight: rgba(255, 255, 255, 0.88);
+            --text-main: #182230;
+            --text-muted: #526071;
+            --primary: #4338ca;
+            --primary-hover: #3730a3;
+            --primary-soft: rgba(67, 56, 202, 0.1);
+            --primary-text: #312e81;
+            --ok: #047857;
+            --ok-soft: rgba(4, 120, 87, 0.11);
+            --warn: #b45309;
+            --warn-soft: rgba(180, 83, 9, 0.11);
+            --neu-raised: 8px 8px 18px rgba(163, 177, 198, 0.42), -8px -8px 18px rgba(255, 255, 255, 0.92);
+            --neu-raised-sm: 4px 4px 10px rgba(163, 177, 198, 0.34), -4px -4px 10px rgba(255, 255, 255, 0.86);
+            --neu-inset: inset 3px 3px 7px rgba(163, 177, 198, 0.36), inset -3px -3px 7px rgba(255, 255, 255, 0.85);
+            --shadow-cta: 6px 8px 20px rgba(67, 56, 202, 0.28), -4px -4px 12px rgba(255, 255, 255, 0.78);
+            --shadow-menu: 0 18px 40px -12px rgba(15, 23, 42, 0.22);
+            --focus-ring: 0 0 0 3px rgba(67, 56, 202, 0.28);
+            --radius-lg: 24px;
+            --radius-md: 18px;
         }
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #0f172a;
-                --surface: #1e293b;
-                --subtle: #162032;
-                --border: rgba(248, 250, 252, 0.12);
-                --text: #f8fafc;
-                --muted: #cbd5e1;
-                --primary: #818cf8;
-                --primary-hover: #6366f1;
-                --primary-soft: rgba(129, 140, 248, 0.16);
-                --ok: #34d399;
-                --ok-soft: rgba(52, 211, 153, 0.16);
-                --shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.55);
-            }
+        html[data-theme="dark"] {
+            --bg-app: #141928;
+            --bg-surface: #1b2236;
+            --bg-elevated: #222b42;
+            --bg-subtle: #111624;
+            --bg-glass: rgba(27, 34, 54, 0.8);
+            --border-subtle: rgba(148, 163, 184, 0.2);
+            --border-highlight: rgba(255, 255, 255, 0.08);
+            --text-main: #f1f5f9;
+            --text-muted: #b8c4d9;
+            --primary: #818cf8;
+            --primary-hover: #6366f1;
+            --primary-soft: rgba(129, 140, 248, 0.18);
+            --primary-text: #c7d2fe;
+            --ok: #34d399;
+            --ok-soft: rgba(52, 211, 153, 0.16);
+            --warn: #fbbf24;
+            --warn-soft: rgba(251, 191, 36, 0.16);
+            --neu-raised: 8px 8px 20px rgba(5, 8, 16, 0.68), -6px -6px 16px rgba(48, 60, 96, 0.28);
+            --neu-raised-sm: 4px 4px 10px rgba(5, 8, 16, 0.56), -3px -3px 8px rgba(48, 60, 96, 0.26);
+            --neu-inset: inset 3px 3px 7px rgba(5, 8, 16, 0.72), inset -2px -2px 6px rgba(52, 66, 104, 0.28);
+            --shadow-cta: 6px 8px 22px rgba(5, 8, 18, 0.68), 0 4px 16px rgba(99, 102, 241, 0.28);
+            --shadow-menu: 0 22px 44px -10px rgba(0, 0, 0, 0.65);
+            --focus-ring: 0 0 0 3px rgba(129, 140, 248, 0.36);
         }
+
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body {
             margin: 0;
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            font-family: "Plus Jakarta Sans", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+            background: var(--bg-app);
+            color: var(--text-main);
             line-height: 1.65;
             -webkit-font-smoothing: antialiased;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        html[data-theme="dark"] body {
+            letter-spacing: 0.005em;
         }
         a { color: inherit; }
-        .container {
-            max-width: 1040px;
-            margin: 0 auto;
-            padding: 20px 20px 56px;
+        button { font-family: inherit; }
+        :focus-visible {
+            outline: none;
+            box-shadow: var(--focus-ring);
         }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 18px 20px 64px;
+        }
+
+        /* Top Bar: strict single-row 3-zone contract */
         header.topbar {
-            background: var(--surface);
-            border: 1px solid var(--border);
+            position: sticky;
+            top: 12px;
+            z-index: 40;
+            background: var(--bg-glass);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--neu-raised-sm);
             border-radius: 22px;
-            padding: 14px 20px;
-            box-shadow: var(--shadow);
+            padding: 10px 16px;
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
-            margin-bottom: 32px;
+            gap: 24px;
+            margin-bottom: 36px;
         }
         .brand {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
         .logo {
-            width: 42px;
-            height: 42px;
-            border-radius: 13px;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
             background: var(--primary);
             color: #ffffff;
             display: grid;
             place-items: center;
-            font-weight: 900;
-            font-size: 19px;
+            font-weight: 800;
+            font-size: 18px;
+            box-shadow: var(--shadow-cta);
             flex-shrink: 0;
         }
-        .brand-name {
-            margin: 0;
-            font-size: 1.08rem;
-            font-weight: 900;
-            letter-spacing: 0.04em;
-            line-height: 1.2;
+        .brand-wordmark {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
         }
-        .brand-sub {
-            margin: 2px 0 0;
-            font-size: 0.82rem;
-            color: var(--muted);
-        }
-        .top-links {
+
+        .top-nav {
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 24px;
             font-size: 0.9rem;
             font-weight: 700;
-            color: var(--muted);
+            color: var(--text-muted);
         }
-        .top-links a {
+        .top-nav a {
             text-decoration: none;
-            transition: color 0.15s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+            padding: 6px 2px;
+            border-bottom: 2px solid transparent;
+            transition: color 0.16s ease, border-color 0.16s ease;
         }
-        .top-links a:hover { color: var(--primary); }
-        .lang-switch {
+        .top-nav a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .top-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        /* 3-Mode Theme Switcher */
+        .theme-switcher {
             display: inline-flex;
-            gap: 4px;
-            background: var(--subtle);
-            padding: 4px;
-            border-radius: 14px;
-            border: 1px solid var(--border);
+            align-items: center;
+            gap: 2px;
+            padding: 3px;
+            border-radius: 9999px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--neu-inset);
         }
-        .lang-btn {
+        .theme-btn {
             border: 0;
             background: transparent;
-            color: var(--muted);
-            font-weight: 800;
-            font-size: 0.8rem;
-            padding: 7px 12px;
-            border-radius: 10px;
-            cursor: pointer;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 6px 10px;
             min-height: 34px;
-            transition: background 0.15s ease, color 0.15s ease;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
         }
-        .lang-btn[aria-pressed="true"] {
+        .theme-btn[aria-pressed="true"] {
+            background: var(--bg-elevated);
+            color: var(--primary);
+            box-shadow: var(--neu-raised-sm);
+        }
+        .theme-btn svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        /* Compact Flag Language Capsule Dropdown */
+        .lang-dropdown {
+            position: relative;
+        }
+        .lang-trigger {
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-elevated);
+            color: var(--text-main);
+            box-shadow: var(--neu-raised-sm);
+            border-radius: 9999px;
+            padding: 6px 12px;
+            min-height: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        .lang-trigger:hover {
+            border-color: var(--primary);
+        }
+        .lang-trigger:active {
+            transform: scale(0.98);
+        }
+        .lang-caret {
+            width: 14px;
+            height: 14px;
+            color: var(--text-muted);
+            transition: transform 0.18s ease;
+        }
+        .lang-trigger[aria-expanded="true"] .lang-caret {
+            transform: rotate(180deg);
+        }
+        .lang-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            inset-inline-end: 0;
+            min-width: 164px;
+            padding: 6px;
+            border-radius: 18px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-menu);
+            display: grid;
+            gap: 4px;
+            z-index: 60;
+        }
+        .lang-menu[hidden] {
+            display: none;
+        }
+        .lang-option {
+            border: 0;
+            background: transparent;
+            color: var(--text-main);
+            width: 100%;
+            min-height: 40px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: start;
+            white-space: nowrap;
+            transition: background-color 0.14s ease, color 0.14s ease;
+        }
+        .lang-option:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+        .lang-option[aria-checked="true"] {
             background: var(--primary);
             color: #ffffff;
         }
 
+        /* Hero Section */
         .hero {
             display: grid;
             grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-            gap: 36px;
-            align-items: center;
-            padding: 16px 0 40px;
+            gap: 40px;
+            align-items: stretch;
+            padding: 10px 0 48px;
+        }
+        .hero-copy {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
         .eyebrow {
-            font-size: 0.82rem;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--primary);
             margin: 0 0 12px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--primary-text);
         }
         .hero h1 {
-            margin: 0 0 16px;
-            font-size: clamp(1.95rem, 4vw, 2.85rem);
-            line-height: 1.2;
-            font-weight: 900;
-            letter-spacing: -0.02em;
+            margin: 0 0 18px;
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            line-height: 1.16;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            text-wrap: balance;
+            max-width: 20ch;
         }
         .hero-desc {
             margin: 0 0 26px;
             font-size: 1.02rem;
-            color: var(--muted);
-            max-width: 54ch;
+            color: var(--text-muted);
+            max-width: 56ch;
         }
         .cta-row {
             display: flex;
@@ -177,73 +354,81 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            padding: 14px 22px;
+            padding: 13px 22px;
+            min-height: 50px;
             border-radius: 16px;
             font-weight: 800;
-            font-size: 0.96rem;
+            font-size: 0.95rem;
             text-decoration: none;
-            transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-            min-height: 50px;
+            white-space: nowrap;
+            transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, border-color 0.16s ease;
         }
-        .btn:active { transform: scale(0.985); }
+        .btn:active { transform: scale(0.98); }
         .btn-primary {
             background: var(--primary);
             color: #ffffff;
-            box-shadow: 0 10px 24px -10px rgba(79, 70, 229, 0.65);
+            box-shadow: var(--shadow-cta);
         }
         .btn-primary:hover { background: var(--primary-hover); }
         .btn-secondary {
-            background: var(--surface);
-            color: var(--text);
-            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--neu-raised-sm);
         }
-        .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
         .meta-line {
             margin: 0;
-            font-size: 0.85rem;
-            color: var(--muted);
+            font-size: 0.84rem;
+            color: var(--text-muted);
             font-weight: 600;
+            font-variant-numeric: tabular-nums;
         }
         .meta-line strong {
-            color: var(--text);
+            color: var(--text-main);
             font-weight: 800;
         }
 
-        .preview-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
+        /* Hero Interactive Device Preview */
+        .hero-preview {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
             border-radius: 28px;
             padding: 20px;
-            box-shadow: var(--shadow);
+            box-shadow: var(--neu-raised);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
         }
-        .preview-head {
+        .preview-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            padding-bottom: 14px;
-            margin-bottom: 14px;
-            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
         }
         .preview-title {
-            font-weight: 900;
+            font-weight: 800;
             font-size: 0.96rem;
         }
-        .preview-status {
+        .preview-meta {
             font-size: 0.78rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--ok);
-            background: var(--ok-soft);
-            padding: 4px 10px;
-            border-radius: 999px;
+            font-variant-numeric: tabular-nums;
         }
-        .dose-list {
+        .dose-stack {
             display: grid;
             gap: 10px;
         }
-        .dose-item {
-            background: var(--subtle);
-            border: 1px solid var(--border);
+        .dose-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
             border-radius: 16px;
             padding: 12px 14px;
             display: flex;
@@ -251,121 +436,248 @@
             justify-content: space-between;
             gap: 12px;
         }
-        .dose-main {
-            min-width: 0;
-        }
+        .dose-info { min-width: 0; }
         .dose-name {
-            font-weight: 800;
-            font-size: 0.92rem;
             margin: 0;
+            font-size: 0.92rem;
+            font-weight: 800;
         }
         .dose-sub {
-            font-size: 0.78rem;
-            color: var(--muted);
             margin: 2px 0 0;
+            font-size: 0.78rem;
+            color: var(--text-muted);
         }
         .dose-time {
             font-variant-numeric: tabular-nums;
             font-weight: 800;
-            font-size: 0.84rem;
+            font-size: 0.86rem;
             color: var(--primary);
             white-space: nowrap;
         }
-        .preview-foot {
-            margin-top: 14px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            font-size: 0.8rem;
-            color: var(--muted);
+        .vitals-strip {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .vital-tile {
+            background: var(--bg-subtle);
+            border-radius: 14px;
+            padding: 10px 10px;
+            box-shadow: var(--neu-inset);
+        }
+        .vital-label {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+        .vital-val {
+            display: block;
+            margin-top: 2px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
         }
 
+        /* Section Rhythm */
         .section-head {
-            margin: 20px 0 18px;
+            margin: 12px 0 20px;
         }
         .section-head h2 {
             margin: 0 0 6px;
-            font-size: 1.45rem;
-            font-weight: 900;
+            font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+            font-weight: 800;
+            letter-spacing: -0.015em;
+            text-wrap: balance;
         }
         .section-head p {
             margin: 0;
-            color: var(--muted);
-            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            max-width: 65ch;
         }
-        .features {
+
+        /* Flagship Bento Grid */
+        .features-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-            margin-bottom: 36px;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 52px;
         }
         .feature-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 22px;
-            padding: 20px;
-            box-shadow: var(--shadow);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--neu-raised);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
+        .span-7 { grid-column: span 7; }
+        .span-5 { grid-column: span 5; }
         .feature-num {
-            display: inline-block;
             font-variant-numeric: tabular-nums;
             font-size: 0.82rem;
-            font-weight: 900;
+            font-weight: 800;
             color: var(--primary);
-            margin-bottom: 8px;
         }
         .feature-card h3 {
-            margin: 0 0 8px;
-            font-size: 1.02rem;
-            font-weight: 900;
+            margin: 0;
+            font-size: 1.08rem;
+            font-weight: 800;
         }
         .feature-card p {
             margin: 0;
-            font-size: 0.9rem;
-            color: var(--muted);
+            font-size: 0.93rem;
+            color: var(--text-muted);
         }
 
-        .install-box {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 22px;
-            padding: 22px;
-            box-shadow: var(--shadow);
-            margin-bottom: 28px;
+        /* App Screenshots Showcase */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 52px;
         }
-        .install-box h2 {
+        .shot-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 14px;
+            box-shadow: var(--neu-raised);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .shot-frame {
+            position: relative;
+            aspect-ratio: 9 / 16;
+            border-radius: 18px;
+            overflow: hidden;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--neu-inset);
+        }
+        .shot-img {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .shot-fallback {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            padding: 14px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(165deg, var(--bg-elevated) 0%, var(--bg-subtle) 100%);
+        }
+        .shot-mock-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .shot-mock-body {
+            display: grid;
+            gap: 8px;
+            margin: auto 0;
+        }
+        .shot-mock-tile {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 9px 10px;
+        }
+        .shot-mock-tile strong {
+            display: block;
+            font-size: 0.76rem;
+            line-height: 1.3;
+        }
+        .shot-mock-tile span {
+            display: block;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .shot-mock-cta {
+            background: var(--primary);
+            color: #ffffff;
+            border-radius: 10px;
+            padding: 7px 10px;
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+        .shot-caption h3 {
+            margin: 0 0 3px;
+            font-size: 0.94rem;
+            font-weight: 800;
+        }
+        .shot-caption p {
+            margin: 0;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        /* Install & Conversion Block */
+        .install-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 26px;
+            box-shadow: var(--neu-raised);
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+            gap: 24px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .install-card h2 {
             margin: 0 0 12px;
-            font-size: 1.15rem;
-            font-weight: 900;
+            font-size: 1.25rem;
+            font-weight: 800;
         }
         .install-steps {
             margin: 0;
             padding-inline-start: 20px;
             display: grid;
             gap: 8px;
-            color: var(--muted);
-            font-size: 0.92rem;
+            color: var(--text-muted);
+            font-size: 0.93rem;
         }
-        .install-steps strong { color: var(--text); }
+        .install-steps strong { color: var(--text-main); }
+        .install-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: stretch;
+        }
 
+        /* Quiet Footer */
         footer {
-            border-top: 1px solid var(--border);
+            border-top: 1px solid var(--border-subtle);
             padding-top: 22px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
+            gap: 16px;
             font-size: 0.86rem;
-            color: var(--muted);
+            color: var(--text-muted);
         }
         .footer-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 18px;
+            gap: 20px;
             font-weight: 700;
         }
         .footer-links a {
@@ -377,10 +689,28 @@
         [data-lang-section] { display: none; }
         [data-lang-section].active { display: block; }
 
-        @media (max-width: 820px) {
-            .hero { grid-template-columns: 1fr; gap: 24px; padding-top: 6px; }
-            .features { grid-template-columns: 1fr; }
-            .top-links { display: none; }
+        @media (max-width: 960px) {
+            .showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .span-7, .span-5 { grid-column: span 12; }
+            .hero { grid-template-columns: 1fr; gap: 26px; }
+            .install-card { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 760px) {
+            header.topbar {
+                top: 8px;
+                gap: 10px;
+                padding: 10px 12px;
+            }
+            .top-nav { display: none; }
+            .theme-label { display: none; }
+            .theme-btn { padding: 6px 8px; }
+        }
+        @media (max-width: 480px) {
+            .showcase-grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; animation: none !important; }
         }
     </style>
 </head>
@@ -389,307 +719,628 @@
     <header class="topbar">
         <a href="./" class="brand">
             <div class="logo" aria-hidden="true">W</div>
-            <div>
-                <p class="brand-name">WELLNESS</p>
-                <p id="brand-sub" class="brand-sub">رفيقك الذكي لتنظيم الأدوية والمواعيد الطبية</p>
-            </div>
+            <span class="brand-wordmark">WELLNESS</span>
         </a>
 
-        <nav class="top-links" aria-label="Navigation">
+        <nav class="top-nav" aria-label="Main navigation">
             <a id="nav-features" href="#features-anchor">المميزات</a>
+            <a id="nav-showcase" href="#showcase-anchor">صور التطبيق</a>
             <a id="nav-install" href="#install-anchor">التثبيت</a>
-            <a id="nav-privacy" href="./privacy.html?lang=ar">سياسة الخصوصية</a>
+            <a id="nav-privacy" href="./privacy.html?lang=ar">الخصوصية</a>
         </nav>
 
-        <div class="lang-switch" role="group" aria-label="Language">
-            <button type="button" class="lang-btn" data-set-lang="ar" aria-pressed="true">العربية</button>
-            <button type="button" class="lang-btn" data-set-lang="fr" aria-pressed="false">Français</button>
-            <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">English</button>
+        <div class="top-controls">
+            <div class="theme-switcher" role="group" aria-label="Theme mode">
+                <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                    <span class="theme-label" data-theme-label="system">تلقائي</span>
+                </button>
+                <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    <span class="theme-label" data-theme-label="light">نهاري</span>
+                </button>
+                <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <span class="theme-label" data-theme-label="dark">ليلي</span>
+                </button>
+            </div>
+
+            <div class="lang-dropdown">
+                <button type="button" id="lang-trigger" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
+                    <span id="lang-active-label">🇩🇿 العربية</span>
+                    <svg class="lang-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div id="lang-menu" class="lang-menu" role="menu" aria-labelledby="lang-trigger" hidden>
+                    <button type="button" role="menuitemradio" class="lang-option" data-set-lang="ar" aria-checked="true">
+                        <span>🇩🇿 العربية</span>
+                        <span aria-hidden="true">AR</span>
+                    </button>
+                    <button type="button" role="menuitemradio" class="lang-option" data-set-lang="fr" aria-checked="false">
+                        <span>🇫🇷 Français</span>
+                        <span aria-hidden="true">FR</span>
+                    </button>
+                    <button type="button" role="menuitemradio" class="lang-option" data-set-lang="en" aria-checked="false">
+                        <span>🇬🇧 English</span>
+                        <span aria-hidden="true">EN</span>
+                    </button>
+                </div>
+            </div>
         </div>
     </header>
 
     <!-- ARABIC -->
     <main data-lang-section="ar" class="active">
         <section class="hero">
-            <div>
-                <p class="eyebrow">تطبيق أندرويد مجاني · 100% محلي على جهازك</p>
-                <h1>نظّم مواعيد أدويتك وصفاتك الطبية بسهولة ودون إنترنت</h1>
+            <div class="hero-copy">
+                <p class="eyebrow">رفيق أندرويد مجاني · يعمل 100% دون إنترنت</p>
+                <h1>إدارة أدويتك وصحتك اليومية بدقة، وخصوصية كاملة على جهازك</h1>
                 <p class="hero-desc">
-                    يساعدك تطبيق Wellness على متابعة جرعاتك اليومية بدقة، وحفظ صور الوصفات الطبية (Ordonnance) بشكل منفصل وآمن، وتلقّي تنبيهات واضحة حتى على شاشة القفل — دون أي حساب أو سحابة أو تتبّع.
+                    منبّهات جرعات موثوقة تظهر بوضوح حتى عند قفل الهاتف، دليل أدوية محلي مع تنبيهات المخزون والصلاحية، متابعة القياسات الحيوية ومواعيد الأطباء — بدون حساب أو خادم خارجي.
                 </p>
                 <div class="cta-row">
                     <a id="download-apk-ar" class="btn btn-primary" href="https://github.com/freemanx17/wellness-public/releases/latest/download/app-release.apk">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-                        <span>تنزيل تطبيق Wellness (APK)</span>
+                        <span>تنزيل Android APK</span>
                     </a>
                     <a class="btn btn-secondary" href="./privacy.html?lang=ar">سياسة الخصوصية</a>
                 </div>
                 <p class="meta-line">
-                    مجاني بالكامل · Android APK · يعمل بلا إنترنت · <strong data-release-version>أحدث إصدار متاح</strong>
+                    مجاني بالكامل · بدون إعلانات · يعمل دون اتصال · <strong data-release-version>أحدث إصدار متاح</strong>
                 </p>
             </div>
 
-            <aside class="preview-card" aria-label="معاينة جدول الأدوية اليومي">
-                <div class="preview-head">
+            <aside class="hero-preview" aria-label="معاينة يومية من تطبيق Wellness">
+                <div class="preview-top">
                     <span class="preview-title">جدول اليوم · Wellness</span>
-                    <span class="preview-status">محلي 100%</span>
+                    <span class="preview-meta">تخزين محلي 100%</span>
                 </div>
-                <div class="dose-list">
-                    <div class="dose-item">
-                        <div class="dose-main">
+                <div class="dose-stack">
+                    <div class="dose-card">
+                        <div class="dose-info">
                             <p class="dose-name">جرعة الصباح · بعد الأكل</p>
-                            <p class="dose-sub">تم التناول بنجاح · تذكير تلقائي مفعّل</p>
+                            <p class="dose-sub">تم تسجيل وقت التناول الفعلي · منبّه القفل مفعّل</p>
                         </div>
                         <span class="dose-time" dir="ltr">08:00</span>
                     </div>
-                    <div class="dose-item">
-                        <div class="dose-main">
-                            <p class="dose-name">حقنة أسبوعية (Injection)</p>
-                            <p class="dose-sub">📄 الوصفة الطبية (Ordonnance) جاهزة للعرض</p>
+                    <div class="dose-card">
+                        <div class="dose-info">
+                            <p class="dose-name">قياس ضغط الدم والسكر</p>
+                            <p class="dose-sub">متابعة أسبوعية جاهزة لتقرير الطبيب</p>
                         </div>
-                        <span class="dose-time" dir="ltr">14:00</span>
+                        <span class="dose-time" dir="ltr">13:30</span>
                     </div>
-                    <div class="dose-item">
-                        <div class="dose-main">
-                            <p class="dose-name">جرعة المساء · متابعة المخزون</p>
-                            <p class="dose-sub">متبقّي 12 قرصاً · تنبيه قبل النفاد</p>
+                    <div class="dose-card">
+                        <div class="dose-info">
+                            <p class="dose-name">جرعة المساء · تنبيه المخزون</p>
+                            <p class="dose-sub">متبقّي 5 أقراص · موعد الطبيب غداً</p>
                         </div>
                         <span class="dose-time" dir="ltr">21:00</span>
                     </div>
                 </div>
-                <div class="preview-foot">
-                    <span>🔒 قفل PIN ونسخ احتياطي مشفّر</span>
-                    <span>العربية · FR · EN</span>
+                <div class="vitals-strip">
+                    <div class="vital-tile">
+                        <span class="vital-label">الالتزام</span>
+                        <span class="vital-val" dir="ltr">96%</span>
+                    </div>
+                    <div class="vital-tile">
+                        <span class="vital-label">شرب الماء</span>
+                        <span class="vital-val" dir="ltr">1,750 ml</span>
+                    </div>
+                    <div class="vital-tile">
+                        <span class="vital-label">الأمان</span>
+                        <span class="vital-val">PIN + مشفّر</span>
+                    </div>
                 </div>
             </aside>
         </section>
 
         <section id="features-anchor">
             <div class="section-head">
-                <h2>لماذا تختار Wellness؟</h2>
-                <p>مصمّم للمرضى وعائلاتهم بواجهة واضحة ومريحة تعمل في أي وقت دون اتصال بالإنترنت.</p>
+                <h2>قدرات صُمّمت للالتزام الهادئ واليومي</h2>
+                <p>كل ما تحتاجه لتنظيم العلاج ومتابعة الصحة العائلية في تطبيق واحد خفيف وسريع، ومعه تفاصيل عملية تكتشفها عند الاستخدام.</p>
             </div>
-            <div class="features">
-                <article class="feature-card">
+            <div class="features-grid">
+                <article class="feature-card span-7">
                     <span class="feature-num">01.</span>
-                    <h3>تنبيهات جرعات موثوقة</h3>
-                    <p>تذكيرات دقيقة في مواعيدك اليومية والأسبوعية والشهرية، مع خيار منبّه شاشة القفل لضمان عدم نسيان أي جرعة مهمة.</p>
+                    <h3>منبّهات جرعات موثوقة بملء الشاشة</h3>
+                    <p>يرنّ التنبيه في موعده بدقة حتى عند قفل الهاتف، مع خيار الغفوة الذكية، وتأكيد الجرعات الحسّاسة، وتسجيل ساعة التناول الفعلي أو سبب التخطّي.</p>
                 </article>
-                <article class="feature-card">
+                <article class="feature-card span-5">
                     <span class="feature-num">02.</span>
-                    <h3>حفظ الوصفة الطبية (Ordonnance) بشكل منفصل</h3>
-                    <p>التقط صورة الوصفة بالكاميرا أو اخترها من المعرض واعرضها بملء الشاشة مع التكبير للممرض أو الصيدلي دون خلطها بصور علب الدواء.</p>
+                    <h3>دليل الأدوية المحلي وتنبيهات المخزون</h3>
+                    <p>ابحث فوراً في دليل الأدوية المحلي بالاسم أو المادة الفعّالة أو رقم التسجيل، وتابع تاريخ الصلاحية وعدد الأقراص المتبقية قبل النفاد.</p>
                 </article>
-                <article class="feature-card">
+                <article class="feature-card span-5">
                     <span class="feature-num">03.</span>
-                    <h3>دليل الأدوية ومتابعة المخزون</h3>
-                    <p>ابحث بسرعة في دليل الأدوية المحلي، وتابع عدد الأقراص المتبقية وتاريخ الصلاحية ومواعيد الأطباء في مكان واحد.</p>
+                    <h3>القياسات الصحية والمواعيد الطبية والرعاية</h3>
+                    <p>سجّل ضغط الدم وسكر الدم والوزن ونبض القلب، ونظّم مواعيد الأطباء والملاحظات الصحية وبطاقة الطوارئ مع رفيق Welly الاختياري.</p>
                 </article>
-                <article class="feature-card">
+                <article class="feature-card span-7">
                     <span class="feature-num">04.</span>
-                    <h3>خصوصية تامة 100% على جهازك</h3>
-                    <p>لا خوادم خارجية ولا إعلانات ولا تتبّع. بياناتك وصورك تبقى داخل هاتفك مع إمكانية التصدير المشفّر أو الحذف الكامل متى شئت.</p>
+                    <h3>خصوصية تامة 100% ونسخ احتياطي مشفّر</h3>
+                    <p>لا حسابات ولا سحابة ولا تتبّع. بياناتك تبقى في هاتفك مع قفل PIN وخيار المسح الفوري، ونسخ JSON مشفّرة، ومزايا إضافية مثل حفظ الوصفات الطبية (Ordonnance) بشكل منفصل — نزّل التطبيق واستكشف المزيد.</p>
                 </article>
             </div>
         </section>
 
-        <section id="install-anchor" class="install-box">
-            <h2>طريقة تثبيت التطبيق على أندرويد</h2>
-            <ol class="install-steps">
-                <li>اضغط على زر <strong>تنزيل تطبيق Wellness (APK)</strong> أعلاه لتحميل أحدث نسخة موقّعة رسمياً.</li>
-                <li>افتح ملف <strong>app-release.apk</strong> من إشعار التنزيل أو مجلد التنزيلات.</li>
-                <li>إذا طلب أندرويد السماح بالتثبيت من هذا المصدر، فعّل الخيار ثم اضغط <strong>تثبيت (Install)</strong>.</li>
-            </ol>
+        <section id="showcase-anchor">
+            <div class="section-head">
+                <h2>نظرة حقيقية داخل التطبيق</h2>
+                <p>واجهة هادئة واضحة بالعربية والفرنسية والإنجليزية مع دعم الوضع النهاري والليلي.</p>
+            </div>
+            <div class="showcase-grid">
+                <article class="shot-card">
+                    <div class="shot-frame">
+                        <img class="shot-img" src="./screenshots/01-daily-schedule.png" alt="لقطة شاشة للجدول اليومي في تطبيق Wellness" loading="lazy" onerror="this.style.display='none'">
+                        <div class="shot-fallback">
+                            <div class="shot-mock-bar"><span>Wellness</span><span dir="ltr">08:00</span></div>
+                            <div class="shot-mock-body">
+                                <div class="shot-mock-tile"><strong>نسبة الإنجاز · 85%</strong><span>4 من 5 جرعات اليوم</span></div>
+                                <div class="shot-mock-tile"><strong>جرعة الصباح</strong><span>تم الأخذ 08:04</span></div>
+                                <div class="shot-mock-tile"><strong>شرب الماء</strong><span>6 / 8 أكواب</span></div>
+                            </div>
+                            <div class="shot-mock-cta">الجدول اليومي</div>
+                        </div>
+                    </div>
+                    <div class="shot-caption">
+                        <h3>الجدول اليومي والالتزام</h3>
+                        <p>متابعة فورية لجرعات اليوم وسلسلة الالتزام والماء.</p>
+                    </div>
+                </article>
+
+                <article class="shot-card">
+                    <div class="shot-frame">
+                        <img class="shot-img" src="./screenshots/02-dose-alarm.png" alt="لقطة شاشة لمنبّه الجرعة بملء الشاشة" loading="lazy" onerror="this.style.display='none'">
+                        <div class="shot-fallback">
+                            <div class="shot-mock-bar"><span>Alarm</span><span dir="ltr">14:00</span></div>
+                            <div class="shot-mock-body">
+                                <div class="shot-mock-tile"><strong>حان موعد الجرعة</strong><span>500 mg · بعد الأكل</span></div>
+                                <div class="shot-mock-tile"><strong>تأكيد فوري</strong><span>تم الأخذ / تأجيل / تخطّي</span></div>
+                            </div>
+                            <div class="shot-mock-cta">أخذت الجرعة</div>
+                        </div>
+                    </div>
+                    <div class="shot-caption">
+                        <h3>منبّه ملء الشاشة</h3>
+                        <p>تنبيه واضح فوق شاشة القفل مع أزرار استجابة سريعة.</p>
+                    </div>
+                </article>
+
+                <article class="shot-card">
+                    <div class="shot-frame">
+                        <img class="shot-img" src="./screenshots/03-drug-guide.png" alt="لقطة شاشة لدليل الأدوية المحلي" loading="lazy" onerror="this.style.display='none'">
+                        <div class="shot-fallback">
+                            <div class="shot-mock-bar"><span>Guide</span><span>Offline</span></div>
+                            <div class="shot-mock-body">
+                                <div class="shot-mock-tile"><strong>دليل الأدوية المحلي</strong><span>بحث سريع بدون إنترنت</span></div>
+                                <div class="shot-mock-tile"><strong>تتبّع المخزون</strong><span>تنبيه عند بقاء 5 أقراص</span></div>
+                            </div>
+                            <div class="shot-mock-cta">أضف إلى أدويتي</div>
+                        </div>
+                    </div>
+                    <div class="shot-caption">
+                        <h3>دليل الأدوية والمخزون</h3>
+                        <p>بحث محلي ومراقبة الصلاحية والكمية المتبقية.</p>
+                    </div>
+                </article>
+
+                <article class="shot-card">
+                    <div class="shot-frame">
+                        <img class="shot-img" src="./screenshots/04-vitals-privacy.png" alt="لقطة شاشة للقياسات الصحية والخصوصية" loading="lazy" onerror="this.style.display='none'">
+                        <div class="shot-fallback">
+                            <div class="shot-mock-bar"><span>Care</span><span>PIN</span></div>
+                            <div class="shot-mock-body">
+                                <div class="shot-mock-tile"><strong>ضغط الدم · 120/80</strong><span>السكر · المزاج · المواعيد</span></div>
+                                <div class="shot-mock-tile"><strong>نسخة مشفّرة</strong><span>تصدير للطبيب أو الحفظ</span></div>
+                            </div>
+                            <div class="shot-mock-cta">تقرير الطبيب PDF</div>
+                        </div>
+                    </div>
+                    <div class="shot-caption">
+                        <h3>القياسات والخصوصية</h3>
+                        <p>تقارير صحية مرتّبة، قفل PIN، ونسخ احتياطي محلي.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="install-anchor" class="install-card">
+            <div>
+                <h2>التثبيت على أندرويد في ثلاث خطوات</h2>
+                <ol class="install-steps">
+                    <li>اضغط على <strong>تنزيل Android APK</strong> لتحميل النسخة الرسمية الموقّعة.</li>
+                    <li>افتح ملف <strong>app-release.apk</strong> من إشعار التنزيل أو مدير الملفات.</li>
+                    <li>اسمح بالتثبيت من هذا المصدر إذا طلب النظام، ثم اضغط <strong>تثبيت (Install)</strong>.</li>
+                </ol>
+            </div>
+            <div class="install-actions">
+                <a class="btn btn-primary" href="https://github.com/freemanx17/wellness-public/releases/latest/download/app-release.apk">تنزيل Android APK</a>
+                <a class="btn btn-secondary" href="./privacy.html?lang=ar">قراءة سياسة الخصوصية</a>
+            </div>
         </section>
     </main>
 
     <!-- FRENCH -->
     <main data-lang-section="fr">
         <section class="hero">
-            <div>
-                <p class="eyebrow">Application Android gratuite · 100 % locale</p>
-                <h1>Organisez vos médicaments et ordonnances en toute simplicité, hors ligne</h1>
+            <div class="hero-copy">
+                <p class="eyebrow">Application Android gratuite · 100 % hors ligne</p>
+                <h1>Organisez vos traitements et votre suivi de santé, en toute confidentialité</h1>
                 <p class="hero-desc">
-                    Wellness vous accompagne au quotidien pour suivre vos prises, conserver vos ordonnances médicales séparément des photos de boîtes et recevoir des rappels fiables — sans compte, sans cloud et sans publicité.
+                    Alarmes de prises fiables même écran verrouillé, guide local des médicaments avec alertes de stock et d’expiration, suivi des constantes et rendez-vous médicaux — sans compte ni serveur distant.
                 </p>
                 <div class="cta-row">
                     <a id="download-apk-fr" class="btn btn-primary" href="https://github.com/freemanx17/wellness-public/releases/latest/download/app-release.apk">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-                        <span>Télécharger Wellness (APK)</span>
+                        <span>Télécharger l’APK Android</span>
                     </a>
                     <a class="btn btn-secondary" href="./privacy.html?lang=fr">Politique de confidentialité</a>
                 </div>
                 <p class="meta-line">
-                    Gratuit · Android APK · Fonctionne hors ligne · <strong data-release-version>Dernière version disponible</strong>
+                    Gratuit · Sans publicité · Fonctionne hors ligne · <strong data-release-version>Dernière version signée</strong>
                 </p>
             </div>
 
-            <aside class="preview-card" aria-label="Aperçu du programme quotidien">
-                <div class="preview-head">
+            <aside class="hero-preview" aria-label="Aperçu quotidien de Wellness">
+                <div class="preview-top">
                     <span class="preview-title">Aujourd’hui · Wellness</span>
-                    <span class="preview-status">100 % Local</span>
+                    <span class="preview-meta">100 % sur l’appareil</span>
                 </div>
-                <div class="dose-list">
-                    <div class="dose-item">
-                        <div class="dose-main">
+                <div class="dose-stack">
+                    <div class="dose-card">
+                        <div class="dose-info">
                             <p class="dose-name">Prise du matin · Après repas</p>
-                            <p class="dose-sub">Pris à l’heure · Rappel actif</p>
+                            <p class="dose-sub">Heure réelle enregistrée · Alarme plein écran active</p>
                         </div>
                         <span class="dose-time">08:00</span>
                     </div>
-                    <div class="dose-item">
-                        <div class="dose-main">
-                            <p class="dose-name">Injection hebdomadaire</p>
-                            <p class="dose-sub">📄 Ordonnance prête en plein écran</p>
+                    <div class="dose-card">
+                        <div class="dose-info">
+                            <p class="dose-name">Tension &amp; Glycémie</p>
+                            <p class="dose-sub">Suivi hebdomadaire prêt pour le rapport médecin</p>
                         </div>
-                        <span class="dose-time">14:00</span>
+                        <span class="dose-time">13:30</span>
                     </div>
-                    <div class="dose-item">
-                        <div class="dose-main">
-                            <p class="dose-name">Prise du soir · Suivi du stock</p>
-                            <p class="dose-sub">12 comprimés restants · Alerte avant rupture</p>
+                    <div class="dose-card">
+                        <div class="dose-info">
+                            <p class="dose-name">Prise du soir · Alerte stock</p>
+                            <p class="dose-sub">5 comprimés restants · Rendez-vous demain</p>
                         </div>
                         <span class="dose-time">21:00</span>
                     </div>
                 </div>
-                <div class="preview-foot">
-                    <span>🔒 Verrouillage PIN &amp; sauvegarde chiffrée</span>
-                    <span>AR · Français · EN</span>
+                <div class="vitals-strip">
+                    <div class="vital-tile">
+                        <span class="vital-label">Observance</span>
+                        <span class="vital-val">96%</span>
+                    </div>
+                    <div class="vital-tile">
+                        <span class="vital-label">Hydratation</span>
+                        <span class="vital-val">1 750 ml</span>
+                    </div>
+                    <div class="vital-tile">
+                        <span class="vital-label">Sécurité</span>
+                        <span class="vital-val">PIN + Chiffré</span>
+                    </div>
                 </div>
             </aside>
         </section>
 
         <section>
             <div class="section-head">
-                <h2>Pourquoi choisir Wellness ?</h2>
-                <p>Une interface claire et rassurante, conçue pour les patients et leurs proches, accessible même sans connexion.</p>
+                <h2>Conçu pour un suivi quotidien serein et fiable</h2>
+                <p>Tous les outils essentiels pour vos médicaments et la santé familiale, avec encore plus de fonctions pratiques à découvrir dans l’application.</p>
             </div>
-            <div class="features">
-                <article class="feature-card">
+            <div class="features-grid">
+                <article class="feature-card span-7">
                     <span class="feature-num">01.</span>
-                    <h3>Rappels de doses fiables</h3>
-                    <p>Planification quotidienne, hebdomadaire, mensuelle ou par intervalle, avec alarme claire sur écran verrouillé.</p>
+                    <h3>Alarmes de doses plein écran ultra-fiables</h3>
+                    <p>Sonne à l’heure exacte même sur écran verrouillé, avec report intelligent, confirmation des doses sensibles et journalisation précise de l’heure de prise.</p>
                 </article>
-                <article class="feature-card">
+                <article class="feature-card span-5">
                     <span class="feature-num">02.</span>
-                    <h3>Ordonnances médicales isolées &amp; zoomables</h3>
-                    <p>Capturez votre ordonnance depuis la caméra ou la galerie et affichez-la en plein écran (zoom 2x) pour l’infirmier ou le pharmacien.</p>
+                    <h3>Guide local des médicaments &amp; alertes de stock</h3>
+                    <p>Recherche instantanée hors ligne par nom, molécule ou N° d’enregistrement, suivi des dates d’expiration et alertes avant rupture.</p>
                 </article>
-                <article class="feature-card">
+                <article class="feature-card span-5">
                     <span class="feature-num">03.</span>
-                    <h3>Guide des médicaments &amp; suivi du stock</h3>
-                    <p>Consultez la base locale des médicaments, suivez vos stocks restants, dates d’expiration et rendez-vous médicaux.</p>
+                    <h3>Constantes vitales, rendez-vous &amp; soins familiaux</h3>
+                    <p>Suivez tension, glycémie, poids et fréquence cardiaque, organisez vos visites médicales, notes de santé, fiche d’urgence et compagnon Welly.</p>
                 </article>
-                <article class="feature-card">
+                <article class="feature-card span-7">
                     <span class="feature-num">04.</span>
-                    <h3>Confidentialité totale sur votre téléphone</h3>
-                    <p>Zéro serveur distant, zéro suivi et zéro publicité. Vos données restent sur votre appareil avec export chiffré et effacement complet.</p>
+                    <h3>Confidentialité totale 100 % hors ligne &amp; sauvegardes chiffrées</h3>
+                    <p>Zéro compte, zéro cloud, zéro suivi. Vos données restent sur votre téléphone avec code PIN, effacement d’urgence, export chiffré et espace dédié aux ordonnances — téléchargez pour tout explorer.</p>
                 </article>
             </div>
         </section>
 
-        <section class="install-box">
-            <h2>Comment installer l’APK sur Android</h2>
-            <ol class="install-steps">
-                <li>Touchez <strong>Télécharger Wellness (APK)</strong> ci-dessus pour récupérer la dernière version signée.</li>
-                <li>Ouvrez le fichier <strong>app-release.apk</strong> depuis vos téléchargements.</li>
-                <li>Autorisez l’installation depuis cette source si Android le demande, puis appuyez sur <strong>Installer</strong>.</li>
-            </ol>
+        <section>
+            <div class="section-head">
+                <h2>Aperçu de l’application réelle</h2>
+                <p>Une interface apaisante en arabe, français et anglais, pensée pour la lisibilité de jour comme de nuit.</p>
+            </div>
+            <div class="showcase-grid">
+                <article class="shot-card">
+                    <div class="shot-frame">
+                        <img class="shot-img" src="./screenshots/01-daily-schedule.png" alt="Capture d’écran du planning quotidien Wellness" loading="lazy" onerror="this.style.display='none'">
+                        <div class="shot-fallback">
+                            <div class="shot-mock-bar"><span>Wellness</span><span>08:00</span></div>
+                            <div class="shot-mock-body">
+                                <div class="shot-mock-tile"><strong>Observance · 85 %</strong><span>4 sur 5 prises aujourd’hui</span></div>
+                                <div class="shot-mock-tile"><strong>Prise du matin</strong><span>Pris à 08:04</span></div>
+                                <div class="shot-mock-tile"><strong>Hydratation</strong><span>6 / 8 verres</span></div>
+                            </div>
+                            <div class="shot-mock-cta">Programme du jour</div>
+                        </div>
+                    </div>
+                    <div class="shot-caption">
+                        <h3>Planning quotidien</h3>
+                        <p>Suivi clair des prises, séries et hydratation.</p>
+                    </div>
+                </article>
+
+                <article class="shot-card">
+                    <div class="shot-frame">
+                        <img class="shot-img" src="./screenshots/02-dose-alarm.png" alt="Capture d’écran de l’alarme plein écran" loading="lazy" onerror="this.style.display='none'">
+                        <div class="shot-fallback">
+                            <div class="shot-mock-bar"><span>Alarme</span><span>14:00</span></div>
+                            <div class="shot-mock-body">
+                                <div class="shot-mock-tile"><strong>Heure de votre dose</strong><span>500 mg · Après repas</span></div>
+                                <div class="shot-mock-tile"><strong>Action directe</strong><span>Pris / Reporter / Passer</span></div>
+                            </div>
+                            <div class="shot-mock-cta">Marquer comme pris</div>
+                        </div>
+                    </div>
+                    <div class="shot-caption">
+                        <h3>Alarme plein écran</h3>
+                        <p>Rappel visible même sur téléphone verrouillé.</p>
+                    </div>
+                </article>
+
+                <article class="shot-card">
+                    <div class="shot-frame">
+                        <img class="shot-img" src="./screenshots/03-drug-guide.png" alt="Capture d’écran du guide local des médicaments" loading="lazy" onerror="this.style.display='none'">
+                        <div class="shot-fallback">
+                            <div class="shot-mock-bar"><span>Guide</span><span>Hors ligne</span></div>
+                            <div class="shot-mock-body">
+                                <div class="shot-mock-tile"><strong>Guide local</strong><span>Recherche instantanée</span></div>
+                                <div class="shot-mock-tile"><strong>Suivi du stock</strong><span>Alerte à 5 comprimés</span></div>
+                            </div>
+                            <div class="shot-mock-cta">Ajouter au traitement</div>
+                        </div>
+                    </div>
+                    <div class="shot-caption">
+                        <h3>Guide &amp; stocks</h3>
+                        <p>Base locale consultable partout et alertes d’expiration.</p>
+                    </div>
+                </article>
+
+                <article class="shot-card">
+                    <div class="shot-frame">
+                        <img class="shot-img" src="./screenshots/04-vitals-privacy.png" alt="Capture d’écran des mesures et de la confidentialité" loading="lazy" onerror="this.style.display='none'">
+                        <div class="shot-fallback">
+                            <div class="shot-mock-bar"><span>Soins</span><span>PIN</span></div>
+                            <div class="shot-mock-body">
+                                <div class="shot-mock-tile"><strong>Tension · 120/80</strong><span>Glycémie · Humeur · RDV</span></div>
+                                <div class="shot-mock-tile"><strong>Sauvegarde chiffrée</strong><span>Export médecin hors ligne</span></div>
+                            </div>
+                            <div class="shot-mock-cta">Rapport médical PDF</div>
+                        </div>
+                    </div>
+                    <div class="shot-caption">
+                        <h3>Constantes &amp; sécurité</h3>
+                        <p>Rapports médecins, verrouillage PIN et copie chiffrée.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="install-card">
+            <div>
+                <h2>Installer l’APK sur Android en 3 étapes</h2>
+                <ol class="install-steps">
+                    <li>Touchez <strong>Télécharger l’APK Android</strong> pour obtenir la version officielle signée.</li>
+                    <li>Ouvrez le fichier <strong>app-release.apk</strong> depuis vos téléchargements.</li>
+                    <li>Autorisez l’installation depuis cette source si demandé, puis touchez <strong>Installer</strong>.</li>
+                </ol>
+            </div>
+            <div class="install-actions">
+                <a class="btn btn-primary" href="https://github.com/freemanx17/wellness-public/releases/latest/download/app-release.apk">Télécharger l’APK Android</a>
+                <a class="btn btn-secondary" href="./privacy.html?lang=fr">Politique de confidentialité</a>
+            </div>
         </section>
     </main>
 
     <!-- ENGLISH -->
     <main data-lang-section="en">
         <section class="hero">
-            <div>
-                <p class="eyebrow">Free Android App · 100% Local On-Device</p>
-                <h1>Keep your medications and prescriptions organized, completely offline</h1>
+            <div class="hero-copy">
+                <p class="eyebrow">Free Android App · 100% Offline On-Device</p>
+                <h1>Reliable medication alarms and daily health care, privately on your phone</h1>
                 <p class="hero-desc">
-                    Wellness helps you stay on top of daily doses, keep prescription photos (Ordonnance) cleanly separated from box photos, and receive reliable full-screen reminders — with zero accounts, zero cloud servers, and zero tracking.
+                    Full-screen dose alarms that ring reliably even when locked, an instant offline drug guide with refill &amp; expiry alerts, health vitals, and appointment tracking — with zero accounts or cloud servers.
                 </p>
                 <div class="cta-row">
                     <a id="download-apk-en" class="btn btn-primary" href="https://github.com/freemanx17/wellness-public/releases/latest/download/app-release.apk">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-                        <span>Download Wellness APK</span>
+                        <span>Download Android APK</span>
                     </a>
                     <a class="btn btn-secondary" href="./privacy.html?lang=en">Privacy Policy</a>
                 </div>
                 <p class="meta-line">
-                    Free Forever · Android APK · Works Offline · <strong data-release-version>Latest signed release</strong>
+                    Free Forever · Zero Ads · Works Offline · <strong data-release-version>Latest signed release</strong>
                 </p>
             </div>
 
-            <aside class="preview-card" aria-label="Daily medication schedule preview">
-                <div class="preview-head">
+            <aside class="hero-preview" aria-label="Daily schedule preview in Wellness">
+                <div class="preview-top">
                     <span class="preview-title">Today · Wellness</span>
-                    <span class="preview-status">100% On-Device</span>
+                    <span class="preview-meta">100% On-Device</span>
                 </div>
-                <div class="dose-list">
-                    <div class="dose-item">
-                        <div class="dose-main">
+                <div class="dose-stack">
+                    <div class="dose-card">
+                        <div class="dose-info">
                             <p class="dose-name">Morning Dose · After Meal</p>
-                            <p class="dose-sub">Taken on time · Smart reminder active</p>
+                            <p class="dose-sub">Actual intake logged · Lock-screen alarm active</p>
                         </div>
                         <span class="dose-time">08:00</span>
                     </div>
-                    <div class="dose-item">
-                        <div class="dose-main">
-                            <p class="dose-name">Weekly Injection</p>
-                            <p class="dose-sub">📄 Prescription (Ordonnance) ready offline</p>
+                    <div class="dose-card">
+                        <div class="dose-info">
+                            <p class="dose-name">Blood Pressure &amp; Glucose</p>
+                            <p class="dose-sub">Weekly vitals trend ready for doctor summary</p>
                         </div>
-                        <span class="dose-time">14:00</span>
+                        <span class="dose-time">13:30</span>
                     </div>
-                    <div class="dose-item">
-                        <div class="dose-main">
-                            <p class="dose-name">Evening Dose · Refill Tracking</p>
-                            <p class="dose-sub">12 tablets left · Low-stock alert enabled</p>
+                    <div class="dose-card">
+                        <div class="dose-info">
+                            <p class="dose-name">Evening Dose · Low-Stock Alert</p>
+                            <p class="dose-sub">5 tablets left · Doctor visit tomorrow</p>
                         </div>
                         <span class="dose-time">21:00</span>
                     </div>
                 </div>
-                <div class="preview-foot">
-                    <span>🔒 PIN lock &amp; encrypted backups</span>
-                    <span>AR · FR · English</span>
+                <div class="vitals-strip">
+                    <div class="vital-tile">
+                        <span class="vital-label">Adherence</span>
+                        <span class="vital-val">96%</span>
+                    </div>
+                    <div class="vital-tile">
+                        <span class="vital-label">Hydration</span>
+                        <span class="vital-val">1,750 ml</span>
+                    </div>
+                    <div class="vital-tile">
+                        <span class="vital-label">Security</span>
+                        <span class="vital-val">PIN + AES</span>
+                    </div>
                 </div>
             </aside>
         </section>
 
         <section>
             <div class="section-head">
-                <h2>Built for calm, reliable daily care</h2>
-                <p>Thoughtfully designed for patients and caregivers with full offline reliability in Arabic, French, and English.</p>
+                <h2>Built for calm, dependable daily care</h2>
+                <p>Everything patients and caregivers need to stay consistent, with thoughtful extras waiting inside once you install.</p>
             </div>
-            <div class="features">
-                <article class="feature-card">
+            <div class="features-grid">
+                <article class="feature-card span-7">
                     <span class="feature-num">01.</span>
-                    <h3>Reliable Dose Reminders</h3>
-                    <p>Supports daily, weekday, monthly, and custom interval schedules with clear lock-screen alerts so important doses are never missed.</p>
+                    <h3>Reliable Full-Screen Dose Alarms</h3>
+                    <p>Rings on time even when your phone is locked, with smart snooze, sensitive-dose confirmation, and actual intake time or skip-reason logging.</p>
                 </article>
-                <article class="feature-card">
+                <article class="feature-card span-5">
                     <span class="feature-num">02.</span>
-                    <h3>Dedicated Prescription (Ordonnance) Viewer</h3>
-                    <p>Snap or pick prescription pages separately from medication box photos and show them full-screen with 2x zoom at the clinic or pharmacy.</p>
+                    <h3>Local Drug Guide &amp; Stock Alerts</h3>
+                    <p>Search medications offline by brand, substance, or registration number while tracking remaining doses, expiry dates, and refill warnings.</p>
                 </article>
-                <article class="feature-card">
+                <article class="feature-card span-5">
                     <span class="feature-num">03.</span>
-                    <h3>Offline Drug Guide &amp; Stock Alerts</h3>
-                    <p>Search the built-in medication guide offline, track remaining pills, monitor expiry dates, and organize care appointments.</p>
+                    <h3>Health Vitals, Medical Appointments &amp; Family Care</h3>
+                    <p>Log blood pressure, blood glucose, weight, and heart rate alongside doctor visits, health notes, emergency card, and optional Welly companion.</p>
                 </article>
-                <article class="feature-card">
+                <article class="feature-card span-7">
                     <span class="feature-num">04.</span>
-                    <h3>100% Private On-Device Storage</h3>
-                    <p>No cloud accounts, no analytics, and no ads. All health records stay on your phone with encrypted JSON backups and instant full wipe.</p>
+                    <h3>100% Offline Privacy &amp; Encrypted Backups</h3>
+                    <p>No accounts, no cloud tracking, and no ads. Keep everything private with PIN lock, emergency wipe, encrypted backups, and dedicated Ordonnance storage — download to discover every feature.</p>
                 </article>
             </div>
         </section>
 
-        <section class="install-box">
-            <h2>How to install on Android</h2>
-            <ol class="install-steps">
-                <li>Tap <strong>Download Wellness APK</strong> above to download the latest signed Android release.</li>
-                <li>Open <strong>app-release.apk</strong> from your Downloads notification or file manager.</li>
-                <li>If prompted, allow installation from your browser, then tap <strong>Install</strong>.</li>
-            </ol>
+        <section>
+            <div class="section-head">
+                <h2>Inside the Wellness App</h2>
+                <p>A calm, readable experience in Arabic, French, and English with adaptive light and dark themes.</p>
+            </div>
+            <div class="showcase-grid">
+                <article class="shot-card">
+                    <div class="shot-frame">
+                        <img class="shot-img" src="./screenshots/01-daily-schedule.png" alt="Wellness daily medication schedule screenshot" loading="lazy" onerror="this.style.display='none'">
+                        <div class="shot-fallback">
+                            <div class="shot-mock-bar"><span>Wellness</span><span>08:00</span></div>
+                            <div class="shot-mock-body">
+                                <div class="shot-mock-tile"><strong>Adherence · 85%</strong><span>4 of 5 doses completed</span></div>
+                                <div class="shot-mock-tile"><strong>Morning Dose</strong><span>Taken at 08:04</span></div>
+                                <div class="shot-mock-tile"><strong>Water Tracker</strong><span>6 / 8 cups</span></div>
+                            </div>
+                            <div class="shot-mock-cta">Daily Schedule</div>
+                        </div>
+                    </div>
+                    <div class="shot-caption">
+                        <h3>Daily Schedule</h3>
+                        <p>Track doses, streaks, and daily hydration at a glance.</p>
+                    </div>
+                </article>
+
+                <article class="shot-card">
+                    <div class="shot-frame">
+                        <img class="shot-img" src="./screenshots/02-dose-alarm.png" alt="Wellness full-screen dose alarm screenshot" loading="lazy" onerror="this.style.display='none'">
+                        <div class="shot-fallback">
+                            <div class="shot-mock-bar"><span>Alarm</span><span>14:00</span></div>
+                            <div class="shot-mock-body">
+                                <div class="shot-mock-tile"><strong>Time for your dose</strong><span>500 mg · After meal</span></div>
+                                <div class="shot-mock-tile"><strong>Quick response</strong><span>Take / Snooze / Skip</span></div>
+                            </div>
+                            <div class="shot-mock-cta">Mark as Taken</div>
+                        </div>
+                    </div>
+                    <div class="shot-caption">
+                        <h3>Full-Screen Alarm</h3>
+                        <p>Clear lock-screen alert with large accessible actions.</p>
+                    </div>
+                </article>
+
+                <article class="shot-card">
+                    <div class="shot-frame">
+                        <img class="shot-img" src="./screenshots/03-drug-guide.png" alt="Wellness offline drug guide and stock alerts screenshot" loading="lazy" onerror="this.style.display='none'">
+                        <div class="shot-fallback">
+                            <div class="shot-mock-bar"><span>Guide</span><span>Offline</span></div>
+                            <div class="shot-mock-body">
+                                <div class="shot-mock-tile"><strong>Local Drug Guide</strong><span>Instant offline search</span></div>
+                                <div class="shot-mock-tile"><strong>Stock Alerts</strong><span>Refill notice at 5 left</span></div>
+                            </div>
+                            <div class="shot-mock-cta">Add to My Meds</div>
+                        </div>
+                    </div>
+                    <div class="shot-caption">
+                        <h3>Drug Guide &amp; Stock</h3>
+                        <p>Offline catalog search, expiry dates, and refill counts.</p>
+                    </div>
+                </article>
+
+                <article class="shot-card">
+                    <div class="shot-frame">
+                        <img class="shot-img" src="./screenshots/04-vitals-privacy.png" alt="Wellness health vitals and privacy controls screenshot" loading="lazy" onerror="this.style.display='none'">
+                        <div class="shot-fallback">
+                            <div class="shot-mock-bar"><span>Care</span><span>PIN</span></div>
+                            <div class="shot-mock-body">
+                                <div class="shot-mock-tile"><strong>Blood Pressure · 120/80</strong><span>Glucose · Mood · Visits</span></div>
+                                <div class="shot-mock-tile"><strong>Encrypted Backup</strong><span>AES-GCM local export</span></div>
+                            </div>
+                            <div class="shot-mock-cta">Doctor Report PDF</div>
+                        </div>
+                    </div>
+                    <div class="shot-caption">
+                        <h3>Vitals &amp; Privacy</h3>
+                        <p>Doctor summaries, PIN lock, and encrypted backups.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="install-card">
+            <div>
+                <h2>Install on Android in 3 quick steps</h2>
+                <ol class="install-steps">
+                    <li>Tap <strong>Download Android APK</strong> to fetch the latest signed release.</li>
+                    <li>Open <strong>app-release.apk</strong> from your Downloads notification or file manager.</li>
+                    <li>Allow installs from your browser if prompted, then tap <strong>Install</strong>.</li>
+                </ol>
+            </div>
+            <div class="install-actions">
+                <a class="btn btn-primary" href="https://github.com/freemanx17/wellness-public/releases/latest/download/app-release.apk">Download Android APK</a>
+                <a class="btn btn-secondary" href="./privacy.html?lang=en">Read Privacy Policy</a>
+            </div>
         </section>
     </main>
 
@@ -706,56 +1357,103 @@
 <script>
 (function () {
     var SUPPORTED = ['ar', 'fr', 'en'];
+    var THEMES = ['system', 'light', 'dark'];
+    var FLAGS = {
+        ar: '🇩🇿 العربية',
+        fr: '🇫🇷 Français',
+        en: '🇬🇧 English'
+    };
     var UI = {
         ar: {
             dir: 'rtl',
-            brandSub: 'رفيقك الذكي لتنظيم الأدوية والمواعيد الطبية',
             navFeatures: 'المميزات',
+            navShowcase: 'صور التطبيق',
             navInstall: 'التثبيت',
-            navPrivacy: 'سياسة الخصوصية',
-            footerCopy: 'Wellness — رفيقك المحلي 100% للعناية بالأدوية',
+            navPrivacy: 'الخصوصية',
+            themes: { system: 'تلقائي', light: 'نهاري', dark: 'ليلي' },
+            footerCopy: 'Wellness — رفيقك المحلي 100% للعناية بالأدوية والصحة',
             footerDownload: 'تنزيل APK',
             footerPrivacy: 'سياسة الخصوصية'
         },
         fr: {
             dir: 'ltr',
-            brandSub: 'Compagnon médical 100 % local sur votre appareil',
             navFeatures: 'Fonctionnalités',
+            navShowcase: 'Aperçu',
             navInstall: 'Installation',
             navPrivacy: 'Confidentialité',
-            footerCopy: 'Wellness — Compagnon médical 100 % local',
+            themes: { system: 'Système', light: 'Clair', dark: 'Sombre' },
+            footerCopy: 'Wellness — Compagnon santé 100 % local',
             footerDownload: 'Télécharger APK',
             footerPrivacy: 'Politique de confidentialité'
         },
         en: {
             dir: 'ltr',
-            brandSub: '100% local on-device medication & care companion',
             navFeatures: 'Features',
+            navShowcase: 'Screenshots',
             navInstall: 'Install',
-            navPrivacy: 'Privacy Policy',
+            navPrivacy: 'Privacy',
+            themes: { system: 'System', light: 'Light', dark: 'Dark' },
             footerCopy: 'Wellness — 100% Local Medication & Care Companion',
             footerDownload: 'Download APK',
             footerPrivacy: 'Privacy Policy'
         }
     };
 
-    function applyLang(lang) {
+    var langTrigger = document.getElementById('lang-trigger');
+    var langMenu = document.getElementById('lang-menu');
+    var langActiveLabel = document.getElementById('lang-active-label');
+    var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function closeLangMenu() {
+        if (!langTrigger || !langMenu) return;
+        langTrigger.setAttribute('aria-expanded', 'false');
+        langMenu.hidden = true;
+    }
+
+    function openLangMenu() {
+        if (!langTrigger || !langMenu) return;
+        langTrigger.setAttribute('aria-expanded', 'true');
+        langMenu.hidden = false;
+    }
+
+    function applyTheme(mode, persist) {
+        var clean = THEMES.indexOf(mode) >= 0 ? mode : 'system';
+        if (persist) {
+            try { localStorage.setItem('wellness_site_theme', clean); } catch (e) {}
+        }
+        var prefersDark = mediaQuery ? mediaQuery.matches : false;
+        var resolved = clean === 'system' ? (prefersDark ? 'dark' : 'light') : clean;
+        var root = document.documentElement;
+        root.setAttribute('data-theme-mode', clean);
+        root.setAttribute('data-theme', resolved);
+        root.classList.toggle('dark', resolved === 'dark');
+
+        document.querySelectorAll('[data-set-theme]').forEach(function (btn) {
+            btn.setAttribute('aria-pressed', btn.getAttribute('data-set-theme') === clean ? 'true' : 'false');
+        });
+    }
+
+    function applyLang(lang, persist) {
         var clean = SUPPORTED.indexOf(lang) >= 0 ? lang : 'ar';
+        if (persist) {
+            try { localStorage.setItem('wellness_site_lang', clean); } catch (e) {}
+        }
         var copy = UI[clean];
         document.documentElement.lang = clean;
         document.documentElement.dir = copy.dir;
 
+        if (langActiveLabel) langActiveLabel.textContent = FLAGS[clean];
         document.querySelectorAll('[data-lang-section]').forEach(function (sec) {
             sec.classList.toggle('active', sec.getAttribute('data-lang-section') === clean);
         });
-        document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
-            btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === clean ? 'true' : 'false');
+        document.querySelectorAll('[data-set-lang]').forEach(function (opt) {
+            opt.setAttribute('aria-checked', opt.getAttribute('data-set-lang') === clean ? 'true' : 'false');
         });
 
-        var brandSub = document.getElementById('brand-sub');
-        if (brandSub) brandSub.textContent = copy.brandSub;
         var navF = document.getElementById('nav-features');
         if (navF) navF.textContent = copy.navFeatures;
+        var navS = document.getElementById('nav-showcase');
+        if (navS) navS.textContent = copy.navShowcase;
         var navI = document.getElementById('nav-install');
         if (navI) navI.textContent = copy.navInstall;
         var navP = document.getElementById('nav-privacy');
@@ -763,6 +1461,12 @@
             navP.textContent = copy.navPrivacy;
             navP.setAttribute('href', './privacy.html?lang=' + clean);
         }
+
+        document.querySelectorAll('[data-theme-label]').forEach(function (el) {
+            var k = el.getAttribute('data-theme-label');
+            if (copy.themes[k]) el.textContent = copy.themes[k];
+        });
+
         var fCopy = document.getElementById('footer-copy');
         if (fCopy) fCopy.textContent = copy.footerCopy;
         var fDl = document.getElementById('footer-download');
@@ -774,19 +1478,60 @@
         }
     }
 
+    if (langTrigger && langMenu) {
+        langTrigger.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (langMenu.hidden) openLangMenu();
+            else closeLangMenu();
+        });
+        document.addEventListener('click', function (e) {
+            if (!langMenu.hidden && !langMenu.contains(e.target) && e.target !== langTrigger) {
+                closeLangMenu();
+            }
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !langMenu.hidden) {
+                closeLangMenu();
+                langTrigger.focus();
+            }
+        });
+    }
+
     document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-            applyLang(btn.getAttribute('data-set-lang'));
+            applyLang(btn.getAttribute('data-set-lang'), true);
+            closeLangMenu();
         });
     });
 
-    var initial = 'ar';
+    document.querySelectorAll('[data-set-theme]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            applyTheme(btn.getAttribute('data-set-theme'), true);
+        });
+    });
+
+    if (mediaQuery && typeof mediaQuery.addEventListener === 'function') {
+        mediaQuery.addEventListener('change', function () {
+            var curMode = document.documentElement.getAttribute('data-theme-mode') || 'system';
+            if (curMode === 'system') applyTheme('system', false);
+        });
+    }
+
+    var initialLang = 'ar';
+    var initialTheme = 'system';
     try {
         var params = new URLSearchParams(window.location.search);
-        var q = params.get('lang');
-        if (q && SUPPORTED.indexOf(q) >= 0) initial = q;
+        var q = (params.get('lang') || '').toLowerCase();
+        var storedLang = (localStorage.getItem('wellness_site_lang') || '').toLowerCase();
+        if (SUPPORTED.indexOf(q) >= 0) initialLang = q;
+        else if (SUPPORTED.indexOf(storedLang) >= 0) initialLang = storedLang;
+
+        var storedTheme = (localStorage.getItem('wellness_site_theme') || '').toLowerCase();
+        if (THEMES.indexOf(storedTheme) >= 0) initialTheme = storedTheme;
     } catch (e) {}
-    applyLang(initial);
+
+    applyTheme(initialTheme, false);
+    applyLang(initialLang, false);
 
     if (typeof fetch === 'function') {
         fetch('./version.json', { cache: 'no-store' })
