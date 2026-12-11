@@ -224,8 +224,9 @@ var lbx=document.getElementById("lbx"),lbxi=document.getElementById("lbx-i");
 document.querySelectorAll("[data-zoom]").forEach(function(el){el.onclick=function(){lbxi.src=el.dataset.zoom;lbx.classList.add("open")}});
 document.getElementById("lbx-x").onclick=lbx.onclick=function(){lbx.classList.remove("open")};
 /* version + APK */
+function safeDl(s){try{var u=new URL(String(s||"").trim());if(u.protocol==="https:"&&u.hostname==="github.com"&&!u.username&&!u.password&&(!u.port||u.port==="443"))return u.href}catch(e){}return""}
 function apply(d){if(!d)return;if(d.version||d.versionName){ver="v"+String(d.version||d.versionName).replace(/^v/i,"")}
-if(d.downloadUrl)document.querySelectorAll(".dl").forEach(function(a){a.href=d.downloadUrl});showVer()}
+var dl=safeDl(d.downloadUrl);if(dl)document.querySelectorAll(".dl").forEach(function(a){a.href=dl});showVer()}
 function load(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})}
 load("./version.json").catch(function(){return load("https://freemanx17.github.io/wellness-public/version.json")}).then(apply).catch(function(){showVer()});
 /* sticky download bar */

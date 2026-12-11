@@ -1,11 +1,12 @@
 {
-  "versionName": "1.0.148",
-  "buildNumber": 148,
-  "versionCode": 248,
+  "versionName": "1.0.149",
+  "buildNumber": 149,
+  "versionCode": 249,
   "shareUrl": "https://freemanx17.github.io/wellness-public/",
-  "downloadUrl": "https://github.com/freemanx17/wellness-public/releases/download/v1.0.148/Wellness-v1.0.148.apk",
+  "downloadUrl": "https://github.com/freemanx17/wellness-public/releases/download/v1.0.149/Wellness-v1.0.149.apk",
+  "sha256": "0fde4f5a30d13b003da549f586fcd9544b90a8f618ad7f2eb14921e2f3b02080",
   "privacyUrl": "https://freemanx17.github.io/wellness-public/privacy.html",
-  "publishedAt": "2026-12-11T03:55:36.019Z",
+  "publishedAt": "2026-12-11T13:39:29.167Z",
   "notes": {
     "ar": "تحديث جديد لتحسين الأداء والاستقرار في تطبيق Wellness.",
     "fr": "Nouvelle mise à jour de stabilité et de performances pour Wellness.",
