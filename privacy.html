@@ -1,445 +1,54 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme-mode="system" data-theme="light">
+<html lang="ar" dir="rtl" data-theme="auto">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wellness — Privacy Policy | سياسة الخصوصية | Politique de confidentialité</title>
-    <meta name="description" content="Wellness Medication &amp; Care Companion Privacy Policy — 100% local on-device storage, zero tracking, encrypted backups, and full user data control.">
-    <script>
-        (function () {
-            try {
-                var savedTheme = localStorage.getItem('wellness_site_theme') || 'system';
-                var mode = (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'system') ? savedTheme : 'system';
-                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                var resolved = mode === 'system' ? (prefersDark ? 'dark' : 'light') : mode;
-                var root = document.documentElement;
-                root.setAttribute('data-theme-mode', mode);
-                root.setAttribute('data-theme', resolved);
-                root.classList.toggle('dark', resolved === 'dark');
-
-                var params = new URLSearchParams(window.location.search);
-                var qLang = (params.get('lang') || '').toLowerCase();
-                var sLang = localStorage.getItem('wellness_site_lang') || '';
-                var lang = ['ar', 'fr', 'en'].indexOf(qLang) >= 0 ? qLang : (['ar', 'fr', 'en'].indexOf(sLang) >= 0 ? sLang : 'ar');
-                root.lang = lang;
-                root.dir = lang === 'ar' ? 'rtl' : 'ltr';
-            } catch (e) {}
-        })();
-    </script>
-    <style>
-        :root {
-            --bg-app: #eef2f7;
-            --bg-surface: #f4f7fb;
-            --bg-elevated: #f8fafd;
-            --bg-subtle: #e5ebf3;
-            --bg-glass: rgba(244, 247, 251, 0.78);
-            --border-subtle: rgba(148, 163, 184, 0.28);
-            --text-main: #182230;
-            --text-muted: #526071;
-            --primary: #4338ca;
-            --primary-soft: rgba(67, 56, 202, 0.1);
-            --warn-bg: #fffbeb;
-            --warn-border: #fde68a;
-            --warn-text: #92400e;
-            --ok-bg: #ecfdf5;
-            --ok-border: #a7f3d0;
-            --ok-text: #065f46;
-            --neu-raised: 8px 8px 18px rgba(163, 177, 198, 0.42), -8px -8px 18px rgba(255, 255, 255, 0.92);
-            --neu-raised-sm: 4px 4px 10px rgba(163, 177, 198, 0.34), -4px -4px 10px rgba(255, 255, 255, 0.86);
-            --neu-inset: inset 3px 3px 7px rgba(163, 177, 198, 0.36), inset -3px -3px 7px rgba(255, 255, 255, 0.85);
-            --shadow-cta: 6px 8px 20px rgba(67, 56, 202, 0.28), -4px -4px 12px rgba(255, 255, 255, 0.78);
-            --shadow-menu: 0 18px 40px -12px rgba(15, 23, 42, 0.22);
-            --focus-ring: 0 0 0 3px rgba(67, 56, 202, 0.28);
-        }
-        html[data-theme="dark"] {
-            --bg-app: #141928;
-            --bg-surface: #1b2236;
-            --bg-elevated: #222b42;
-            --bg-subtle: #111624;
-            --bg-glass: rgba(27, 34, 54, 0.8);
-            --border-subtle: rgba(148, 163, 184, 0.2);
-            --text-main: #f1f5f9;
-            --text-muted: #b8c4d9;
-            --primary: #818cf8;
-            --primary-soft: rgba(129, 140, 248, 0.18);
-            --warn-bg: rgba(245, 158, 11, 0.14);
-            --warn-border: rgba(251, 191, 36, 0.35);
-            --warn-text: #fde68a;
-            --ok-bg: rgba(16, 185, 129, 0.14);
-            --ok-border: rgba(52, 211, 153, 0.35);
-            --ok-text: #a7f3d0;
-            --neu-raised: 8px 8px 20px rgba(5, 8, 16, 0.68), -6px -6px 16px rgba(48, 60, 96, 0.28);
-            --neu-raised-sm: 4px 4px 10px rgba(5, 8, 16, 0.56), -3px -3px 8px rgba(48, 60, 96, 0.26);
-            --neu-inset: inset 3px 3px 7px rgba(5, 8, 16, 0.72), inset -2px -2px 6px rgba(52, 66, 104, 0.28);
-            --shadow-cta: 6px 8px 22px rgba(5, 8, 18, 0.68), 0 4px 16px rgba(99, 102, 241, 0.28);
-            --shadow-menu: 0 22px 44px -10px rgba(0, 0, 0, 0.65);
-            --focus-ring: 0 0 0 3px rgba(129, 140, 248, 0.36);
-        }
-
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: "Plus Jakarta Sans", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-            background: var(--bg-app);
-            color: var(--text-main);
-            line-height: 1.72;
-            -webkit-font-smoothing: antialiased;
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
-        button { font-family: inherit; }
-        :focus-visible {
-            outline: none;
-            box-shadow: var(--focus-ring);
-        }
-        .wrap {
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 18px 18px 56px;
-        }
-
-        header.topbar {
-            position: sticky;
-            top: 12px;
-            z-index: 40;
-            background: var(--bg-glass);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid var(--border-subtle);
-            box-shadow: var(--neu-raised-sm);
-            border-radius: 22px;
-            padding: 10px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            margin-bottom: 24px;
-        }
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--text-main);
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .logo {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
-            background: var(--primary);
-            color: #ffffff;
-            display: grid;
-            place-items: center;
-            font-weight: 800;
-            font-size: 18px;
-            box-shadow: var(--shadow-cta);
-            flex-shrink: 0;
-        }
-        .brand-wordmark {
-            font-size: 1.05rem;
-            font-weight: 800;
-            letter-spacing: 0.05em;
-            white-space: nowrap;
-        }
-        .top-nav {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--text-muted);
-        }
-        .top-nav a {
-            text-decoration: none;
-            color: inherit;
-            white-space: nowrap;
-            flex-shrink: 0;
-            padding: 6px 2px;
-            border-bottom: 2px solid transparent;
-            transition: color 0.16s ease, border-color 0.16s ease;
-        }
-        .top-nav a:hover {
-            color: var(--primary);
-            border-bottom-color: var(--primary);
-        }
-
-        .top-controls {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-shrink: 0;
-        }
-        .theme-switcher {
-            display: inline-flex;
-            align-items: center;
-            gap: 2px;
-            padding: 3px;
-            border-radius: 9999px;
-            background: var(--bg-subtle);
-            border: 1px solid var(--border-subtle);
-            box-shadow: var(--neu-inset);
-        }
-        .theme-btn {
-            border: 0;
-            background: transparent;
-            color: var(--text-muted);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            padding: 6px 10px;
-            min-height: 34px;
-            border-radius: 9999px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
-        }
-        .theme-btn[aria-pressed="true"] {
-            background: var(--bg-elevated);
-            color: var(--primary);
-            box-shadow: var(--neu-raised-sm);
-        }
-        .theme-btn svg {
-            width: 14px;
-            height: 14px;
-            flex-shrink: 0;
-        }
-
-        .lang-dropdown { position: relative; }
-        .lang-trigger {
-            border: 1px solid var(--border-subtle);
-            background: var(--bg-elevated);
-            color: var(--text-main);
-            box-shadow: var(--neu-raised-sm);
-            border-radius: 9999px;
-            padding: 6px 12px;
-            min-height: 40px;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 0.84rem;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-        .lang-trigger:hover { border-color: var(--primary); }
-        .lang-caret {
-            width: 14px;
-            height: 14px;
-            color: var(--text-muted);
-            transition: transform 0.18s ease;
-        }
-        .lang-trigger[aria-expanded="true"] .lang-caret { transform: rotate(180deg); }
-        .lang-menu {
-            position: absolute;
-            top: calc(100% + 8px);
-            inset-inline-end: 0;
-            min-width: 164px;
-            padding: 6px;
-            border-radius: 18px;
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-subtle);
-            box-shadow: var(--shadow-menu);
-            display: grid;
-            gap: 4px;
-            z-index: 60;
-        }
-        .lang-menu[hidden] { display: none; }
-        .lang-option {
-            border: 0;
-            background: transparent;
-            color: var(--text-main);
-            width: 100%;
-            min-height: 40px;
-            padding: 8px 12px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            font-size: 0.86rem;
-            font-weight: 700;
-            cursor: pointer;
-            text-align: start;
-            white-space: nowrap;
-        }
-        .lang-option:hover {
-            background: var(--primary-soft);
-            color: var(--primary);
-        }
-        .lang-option[aria-checked="true"] {
-            background: var(--primary);
-            color: #ffffff;
-        }
-
-        main {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 26px;
-            padding: 28px 26px;
-            box-shadow: var(--neu-raised);
-        }
-        .policy-section[hidden] { display: none; }
-        h1 {
-            margin: 0 0 8px;
-            font-size: clamp(1.5rem, 3vw, 2rem);
-            line-height: 1.25;
-            font-weight: 800;
-            text-wrap: balance;
-        }
-        .meta {
-            font-size: 0.86rem;
-            color: var(--text-muted);
-            margin: 0 0 20px;
-        }
-        .callout {
-            border-radius: 18px;
-            padding: 15px 18px;
-            margin: 18px 0;
-            font-size: 0.94rem;
-        }
-        .callout-ok {
-            background: var(--ok-bg);
-            border: 1px solid var(--ok-border);
-            color: var(--ok-text);
-        }
-        .callout-warn {
-            background: var(--warn-bg);
-            border: 1px solid var(--warn-border);
-            color: var(--warn-text);
-        }
-        h2 {
-            margin: 26px 0 8px;
-            font-size: 1.08rem;
-            font-weight: 800;
-            color: var(--primary);
-        }
-        p {
-            margin: 0 0 10px;
-            font-size: 0.96rem;
-        }
-        ul {
-            margin: 6px 0 14px;
-            padding-inline-start: 22px;
-        }
-        li {
-            margin-bottom: 7px;
-            font-size: 0.95rem;
-        }
-        code {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.86em;
-            background: var(--bg-subtle);
-            padding: 2px 7px;
-            border-radius: 7px;
-            border: 1px solid var(--border-subtle);
-        }
-        main a {
-            color: var(--primary);
-            font-weight: 700;
-            text-decoration: none;
-        }
-        main a:hover { text-decoration: underline; }
-        .contact-card {
-            margin-top: 18px;
-            padding: 16px 18px;
-            border-radius: 18px;
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-subtle);
-            box-shadow: var(--neu-raised-sm);
-        }
-
-        footer {
-            margin-top: 26px;
-            padding-top: 18px;
-            border-top: 1px solid var(--border-subtle);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-        footer a {
-            color: var(--primary);
-            font-weight: 700;
-            text-decoration: none;
-        }
-        footer a:hover { text-decoration: underline; }
-
-        @media (max-width: 720px) {
-            header.topbar { top: 8px; gap: 10px; padding: 10px 12px; }
-            .top-nav { display: none; }
-            .theme-label { display: none; }
-            .theme-btn { padding: 6px 8px; }
-            main { padding: 22px 18px; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { transition: none !important; animation: none !important; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wellness — سياسة الخصوصية | Politique de confidentialité | Privacy Policy</title>
+<meta name="description" content="Wellness: an offline medication reminder and personal health companion for Android. No account, no cloud, no ads.">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="website"><meta property="og:title" content="Wellness — سياسة الخصوصية | Politique de confidentialité | Privacy Policy"><meta property="og:description" content="Wellness: an offline medication reminder and personal health companion for Android. No account, no cloud, no ads.">
+<meta property="og:url" content="https://wellness-dz.vercel.app/privacy.html"><meta property="og:image" content="https://wellness-dz.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/welly-mascot.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="./assets/site.css">
 </head>
 <body>
-<div class="wrap">
-    <header class="topbar">
-        <a id="brand-home" href="./index.html?lang=ar" class="brand">
-            <div class="logo" aria-hidden="true">W</div>
-            <span class="brand-wordmark">WELLNESS</span>
-        </a>
-
-        <nav class="top-nav" aria-label="Navigation">
-            <a id="nav-home" href="./index.html?lang=ar">الرئيسية</a>
-            <a id="nav-download" href="https://github.com/freemanx17/wellness-public/releases/latest">تنزيل APK</a>
-        </nav>
-
-        <div class="top-controls">
-            <div class="theme-switcher" role="group" aria-label="Theme mode">
-                <button type="button" class="theme-btn" data-set-theme="system" aria-pressed="true" title="System">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
-                    <span class="theme-label" data-theme-label="system">تلقائي</span>
-                </button>
-                <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" title="Light">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-                    <span class="theme-label" data-theme-label="light">نهاري</span>
-                </button>
-                <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-                    <span class="theme-label" data-theme-label="dark">ليلي</span>
-                </button>
-            </div>
-
-            <div class="lang-dropdown">
-                <button type="button" id="lang-trigger" class="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu">
-                    <span id="lang-active-label">🇩🇿 العربية</span>
-                    <svg class="lang-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="lang-menu" class="lang-menu" role="menu" aria-labelledby="lang-trigger" hidden>
-                    <button type="button" role="menuitemradio" class="lang-option" data-set-lang="ar" data-lang-btn="ar" aria-checked="true">
-                        <span>🇩🇿 العربية</span>
-                        <span aria-hidden="true">AR</span>
-                    </button>
-                    <button type="button" role="menuitemradio" class="lang-option" data-set-lang="fr" data-lang-btn="fr" aria-checked="false">
-                        <span>🇫🇷 Français</span>
-                        <span aria-hidden="true">FR</span>
-                    </button>
-                    <button type="button" role="menuitemradio" class="lang-option" data-set-lang="en" data-lang-btn="en" aria-checked="false">
-                        <span>🇬🇧 English</span>
-                        <span aria-hidden="true">EN</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <main>
-        <!-- ARABIC (Default) -->
-        <section class="policy-section" data-lang="ar" lang="ar" dir="rtl">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-capsule" viewBox="0 0 64 64"><rect x="3" y="18" width="58" height="28" rx="14" fill="#19b8a7"/><path d="M32 18H17a14 14 0 0 0 0 28h15z" fill="#a855f7"/><rect x="3" y="18" width="58" height="28" rx="14" fill="none" stroke="#fff" stroke-width="3" opacity=".75"/><path d="M13 27a7 7 0 0 1 5-3" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/></symbol>
+<symbol id="i-tablet" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="currentColor"/><path d="M12 32h40" stroke="#fff" stroke-width="3.5" opacity=".75"/><path d="M16 20a18 18 0 0 1 8-7" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6"/></symbol>
+<symbol id="i-cross" viewBox="0 0 64 64"><path fill="currentColor" d="M26 6h12a5 5 0 0 1 5 5v10h10a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H43v10a5 5 0 0 1-5 5H26a5 5 0 0 1-5-5V43H11a5 5 0 0 1-5-5V26a5 5 0 0 1 5-5h10V11a5 5 0 0 1 5-5z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 64 64"><path fill="currentColor" d="M32 57C14 43 6 33 6 22a13 13 0 0 1 26-4 13 13 0 0 1 26 4c0 11-8 21-26 35z"/></symbol>
+<symbol id="i-drop" viewBox="0 0 64 64"><path fill="currentColor" d="M32 5S14 27 14 40a18 18 0 0 0 36 0C50 27 32 5 32 5z"/><path d="M23 41a9 9 0 0 0 7 9" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 64 64"><path fill="currentColor" d="M32 3l6 23 23 6-23 6-6 23-6-23L3 32l23-6z"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 64 64"><path d="M3 34h15l7-17 11 31 8-21 4 7h13" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-clock" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="34" r="22"/><path d="M32 22v13l9 6M12 12l8-6M52 12l-8-6"/></g></symbol>
+<symbol id="i-shield" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6l20 8v16c0 14-9 24-20 28C21 54 12 44 12 30V14z"/><path d="M23 32l7 7 12-14"/></g></symbol>
+<symbol id="i-pill" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-40 32 32)"><rect x="5" y="19" width="54" height="26" rx="13"/><path d="M32 19v26"/></g></symbol>
+<symbol id="i-down" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8v34M17 29l15 15 15-15M10 56h44"/></g></symbol>
+<symbol id="i-up" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 54V14M16 30l16-16 16 16"/></g></symbol>
+<symbol id="i-arrow" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M54 32H10M26 16L10 32l16 16"/></g></symbol>
+<symbol id="i-sun" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="32" r="10"/><path d="M32 6v6M32 52v6M6 32h6M52 32h6M14 14l4 4M46 46l4 4M14 50l4-4M46 18l4-4"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 64 64"><path d="M50 40A22 22 0 0 1 24 10a22 22 0 1 0 26 30z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></symbol>
+<symbol id="i-auto" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="5"/><path d="M32 10a22 22 0 0 1 0 44z" fill="currentColor"/></symbol>
+<symbol id="i-info" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="32" r="24"/><path d="M32 29v14M32 20v.5"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 64 64"><path d="M14 33l12 12 24-26" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<div class="ambient" aria-hidden="true"><svg class="sh" style="top:1.7%;left:51.8%;width:92px;height:92px;--r:-23deg;--d:16s;--dl:-12s"><use href="#i-capsule"/></svg><svg class="sh t-ac" style="top:6.8%;left:6.6%;width:32px;height:32px;--r:-49deg;--d:14s;--dl:-9s"><use href="#i-tablet"/></svg><svg class="sh t-r" style="top:8.7%;left:9.7%;width:41px;height:41px;--r:38deg;--d:9s;--dl:-6s"><use href="#i-heart"/></svg><svg class="sh t-ac" style="top:13.2%;right:7.8%;width:46px;height:46px;--r:19deg;--d:16s;--dl:-11s"><use href="#i-cross"/></svg><svg class="sh t-b" style="top:14.2%;right:1.3%;width:32px;height:32px;--r:-35deg;--d:9s;--dl:-7s"><use href="#i-drop"/></svg><svg class="sh t-ac" style="top:17.5%;right:5.4%;width:56px;height:56px;--r:10deg;--d:12s;--dl:-1s"><use href="#i-pulse"/></svg><svg class="sh t-a sp" style="top:22.2%;left:8.4%;width:39px;height:39px;--r:43deg;--d:10s;--dl:-1s"><use href="#i-sparkle"/></svg><svg class="sh" style="top:24.8%;left:44.9%;width:74px;height:74px;--r:-32deg;--d:17s;--dl:-6s"><use href="#i-capsule"/></svg><svg class="sh t-v" style="top:27.3%;right:6.5%;width:57px;height:57px;--r:-1deg;--d:13s;--dl:-0s"><use href="#i-clock"/></svg><svg class="sh t-v" style="top:31.8%;left:8.9%;width:57px;height:57px;--r:-50deg;--d:16s;--dl:-1s"><use href="#i-tablet"/></svg><svg class="sh t-ac" style="top:34.3%;left:7.3%;width:69px;height:69px;--r:-36deg;--d:11s;--dl:-10s"><use href="#i-shield"/></svg><svg class="sh t-r" style="top:36.5%;right:10.2%;width:69px;height:69px;--r:-11deg;--d:12s;--dl:-1s"><use href="#i-heart"/></svg><svg class="sh t-v sp" style="top:39.7%;left:9.5%;width:18px;height:18px;--r:36deg;--d:17s;--dl:-10s"><use href="#i-sparkle"/></svg><svg class="sh t-v" style="top:44.8%;right:11.1%;width:69px;height:69px;--r:-49deg;--d:14s;--dl:-7s"><use href="#i-cross"/></svg><svg class="sh t-b" style="top:46.8%;left:60.2%;width:41px;height:41px;--r:-30deg;--d:17s;--dl:-1s"><use href="#i-drop"/></svg><svg class="sh t-v" style="top:49.9%;right:9.5%;width:80px;height:80px;--r:-44deg;--d:13s;--dl:-10s"><use href="#i-pulse"/></svg><svg class="sh" style="top:52.7%;right:3.7%;width:74px;height:74px;--r:32deg;--d:11s;--dl:-2s"><use href="#i-capsule"/></svg><svg class="sh t-ac" style="top:56.9%;right:1.5%;width:69px;height:69px;--r:43deg;--d:16s;--dl:-0s"><use href="#i-tablet"/></svg><svg class="sh t-r" style="top:60.6%;right:9.7%;width:69px;height:69px;--r:48deg;--d:15s;--dl:-7s"><use href="#i-heart"/></svg><svg class="sh t-ac" style="top:62.9%;right:4.4%;width:46px;height:46px;--r:-33deg;--d:9s;--dl:-6s"><use href="#i-cross"/></svg><svg class="sh t-b" style="top:66.3%;left:3.9%;width:41px;height:41px;--r:24deg;--d:15s;--dl:-4s"><use href="#i-drop"/></svg><svg class="sh t-ac" style="top:69.4%;left:56.7%;width:72px;height:72px;--r:-33deg;--d:11s;--dl:-1s"><use href="#i-pulse"/></svg><svg class="sh t-a sp" style="top:71.9%;left:1.3%;width:23px;height:23px;--r:-41deg;--d:10s;--dl:-10s"><use href="#i-sparkle"/></svg><svg class="sh" style="top:74.8%;right:6.9%;width:92px;height:92px;--r:-22deg;--d:11s;--dl:-2s"><use href="#i-capsule"/></svg><svg class="sh t-v" style="top:77.7%;right:3.2%;width:32px;height:32px;--r:27deg;--d:17s;--dl:-11s"><use href="#i-clock"/></svg><svg class="sh t-v" style="top:82.3%;left:5.3%;width:57px;height:57px;--r:47deg;--d:11s;--dl:-11s"><use href="#i-tablet"/></svg><svg class="sh t-ac" style="top:84.2%;right:9.2%;width:41px;height:41px;--r:-11deg;--d:13s;--dl:-8s"><use href="#i-shield"/></svg><svg class="sh t-r" style="top:88.7%;right:11.4%;width:69px;height:69px;--r:-43deg;--d:17s;--dl:-9s"><use href="#i-heart"/></svg><svg class="sh t-v sp" style="top:91.7%;left:42.7%;width:39px;height:39px;--r:17deg;--d:17s;--dl:-3s"><use href="#i-sparkle"/></svg><svg class="sh t-v" style="top:93.3%;right:11.7%;width:46px;height:46px;--r:34deg;--d:15s;--dl:-1s"><use href="#i-cross"/></svg></div>
+<header><div class="w bar">
+<a class="logo" href="./index.html"><i><img src="./assets/welly-mascot.webp" alt="Welly" width="43" height="43" onerror="this.replaceWith('🧸')"></i><span>Wellness</span></a>
+<div class="ctl">
+<div class="pill" role="group" id="theme" aria-label="Theme">
+<button data-m="auto" aria-label="System"><svg class="ico" aria-hidden="true"><use href="#i-auto"/></svg></button><button data-m="light" aria-label="Light"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg></button><button data-m="dark" aria-label="Dark"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button></div>
+<div class="lang" id="lang"><button id="lb" aria-haspopup="true" aria-expanded="false"></button>
+<ul class="menu" role="menu">
+<li><button data-l="ar">🇩🇿 العربية</button></li><li><button data-l="fr">🇫🇷 Français</button></li><li><button data-l="en">🇬🇧 English</button></li></ul></div>
+</div></div></header><main><section class="w pol" id="privacy-view"><div class="pol-card">
+<a class="pol-back" href="./index.html"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg><span data-i="back">العودة إلى الرئيسية</span></a>
+<section class="policy-section" data-lang="ar" lang="ar" dir="rtl">
             <h1>سياسة الخصوصية — تطبيق Wellness</h1>
-            <p class="meta">آخر تحديث: ديسمبر 2026 · ينطبق على تطبيق Wellness لنظام Android والويب</p>
+            <p class="meta">آخر تحديث: ديسمبر 2026<br>ينطبق على تطبيق Wellness لنظام Android والويب</p>
 
             <div class="callout callout-ok">
                 <strong>الخصوصية أولاً — تخزين محلي 100% على جهازك:</strong>
@@ -488,11 +97,9 @@
                 <p style="margin:6px 0 0;"><a href="mailto:freedeveloperapp17@gmail.com" dir="ltr">freedeveloperapp17@gmail.com</a></p>
             </div>
         </section>
-
-        <!-- FRENCH -->
-        <section class="policy-section" data-lang="fr" lang="fr" dir="ltr" hidden>
+<section class="policy-section" data-lang="fr" lang="fr" dir="ltr" hidden>
             <h1>Politique de confidentialité — Wellness</h1>
-            <p class="meta">Dernière mise à jour : Décembre 2026 · Applicable à Wellness sur Android et Web</p>
+            <p class="meta">Dernière mise à jour : Décembre 2026<br>Applicable à Wellness sur Android et Web</p>
 
             <div class="callout callout-ok">
                 <strong>Confidentialité d’abord — Stockage 100 % local sur votre appareil :</strong>
@@ -541,11 +148,9 @@
                 <p style="margin:6px 0 0;"><a href="mailto:freedeveloperapp17@gmail.com">freedeveloperapp17@gmail.com</a></p>
             </div>
         </section>
-
-        <!-- ENGLISH -->
-        <section class="policy-section" data-lang="en" lang="en" dir="ltr" hidden>
+<section class="policy-section" data-lang="en" lang="en" dir="ltr" hidden>
             <h1>Privacy Policy — Wellness</h1>
-            <p class="meta">Last updated: December 2026 · Applies to the Wellness Android &amp; Web application</p>
+            <p class="meta">Last updated: December 2026<br>Applies to the Wellness Android &amp; Web application</p>
 
             <div class="callout callout-ok">
                 <strong>Privacy First — 100% Local On-Device Storage:</strong>
@@ -594,182 +199,9 @@
                 <p style="margin:6px 0 0;"><a href="mailto:freedeveloperapp17@gmail.com">freedeveloperapp17@gmail.com</a></p>
             </div>
         </section>
-    </main>
-
-    <footer>
-        <span id="footer-copy">Wellness — Medication &amp; Care Companion</span>
-        <div style="display:flex;gap:18px;flex-wrap:wrap;">
-            <a id="footer-home" href="./index.html?lang=ar">Back to Home</a>
-            <a href="mailto:freedeveloperapp17@gmail.com">freedeveloperapp17@gmail.com</a>
-        </div>
-    </footer>
-</div>
-
-<script>
-(function () {
-    var SUPPORTED = ['ar', 'fr', 'en'];
-    var THEMES = ['system', 'light', 'dark'];
-    var FLAGS = {
-        ar: '🇩🇿 العربية',
-        fr: '🇫🇷 Français',
-        en: '🇬🇧 English'
-    };
-    var UI = {
-        ar: {
-            dir: 'rtl',
-            navHome: 'الرئيسية',
-            navDownload: 'تنزيل APK',
-            themes: { system: 'تلقائي', light: 'نهاري', dark: 'ليلي' },
-            footerCopy: 'Wellness — رفيقك المحلي 100% للعناية بالأدوية والصحة',
-            footerHome: 'العودة إلى الرئيسية'
-        },
-        fr: {
-            dir: 'ltr',
-            navHome: 'Accueil',
-            navDownload: 'Télécharger APK',
-            themes: { system: 'Système', light: 'Clair', dark: 'Sombre' },
-            footerCopy: 'Wellness — Compagnon santé 100 % local',
-            footerHome: 'Retour à l’accueil'
-        },
-        en: {
-            dir: 'ltr',
-            navHome: 'Home',
-            navDownload: 'Download APK',
-            themes: { system: 'System', light: 'Light', dark: 'Dark' },
-            footerCopy: 'Wellness — 100% Local Medication & Care Companion',
-            footerHome: 'Back to Home'
-        }
-    };
-
-    var langTrigger = document.getElementById('lang-trigger');
-    var langMenu = document.getElementById('lang-menu');
-    var langActiveLabel = document.getElementById('lang-active-label');
-    var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-
-    function closeLangMenu() {
-        if (!langTrigger || !langMenu) return;
-        langTrigger.setAttribute('aria-expanded', 'false');
-        langMenu.hidden = true;
-    }
-
-    function openLangMenu() {
-        if (!langTrigger || !langMenu) return;
-        langTrigger.setAttribute('aria-expanded', 'true');
-        langMenu.hidden = false;
-    }
-
-    function applyTheme(mode, persist) {
-        var clean = THEMES.indexOf(mode) >= 0 ? mode : 'system';
-        if (persist) {
-            try { localStorage.setItem('wellness_site_theme', clean); } catch (e) {}
-        }
-        var prefersDark = mediaQuery ? mediaQuery.matches : false;
-        var resolved = clean === 'system' ? (prefersDark ? 'dark' : 'light') : clean;
-        var root = document.documentElement;
-        root.setAttribute('data-theme-mode', clean);
-        root.setAttribute('data-theme', resolved);
-        root.classList.toggle('dark', resolved === 'dark');
-
-        document.querySelectorAll('[data-set-theme]').forEach(function (btn) {
-            btn.setAttribute('aria-pressed', btn.getAttribute('data-set-theme') === clean ? 'true' : 'false');
-        });
-    }
-
-    function applyLang(lang, persist) {
-        var code = SUPPORTED.indexOf(lang) >= 0 ? lang : 'ar';
-        if (persist) {
-            try { localStorage.setItem('wellness_site_lang', code); } catch (e) {}
-        }
-        var copy = UI[code];
-        document.documentElement.lang = code;
-        document.documentElement.dir = copy.dir;
-
-        if (langActiveLabel) langActiveLabel.textContent = FLAGS[code];
-        document.querySelectorAll('.policy-section').forEach(function (sec) {
-            sec.hidden = sec.getAttribute('data-lang') !== code;
-        });
-        document.querySelectorAll('[data-set-lang]').forEach(function (opt) {
-            opt.setAttribute('aria-checked', String(opt.getAttribute('data-set-lang') === code));
-        });
-
-        var bHome = document.getElementById('brand-home');
-        if (bHome) bHome.setAttribute('href', './index.html?lang=' + code);
-        var nHome = document.getElementById('nav-home');
-        if (nHome) {
-            nHome.textContent = copy.navHome;
-            nHome.setAttribute('href', './index.html?lang=' + code);
-        }
-        var nDl = document.getElementById('nav-download');
-        if (nDl) nDl.textContent = copy.navDownload;
-        var fHome = document.getElementById('footer-home');
-        if (fHome) {
-            fHome.textContent = copy.footerHome;
-            fHome.setAttribute('href', './index.html?lang=' + code);
-        }
-        var fCopy = document.getElementById('footer-copy');
-        if (fCopy) fCopy.textContent = copy.footerCopy;
-
-        document.querySelectorAll('[data-theme-label]').forEach(function (el) {
-            var k = el.getAttribute('data-theme-label');
-            if (copy.themes[k]) el.textContent = copy.themes[k];
-        });
-    }
-
-    if (langTrigger && langMenu) {
-        langTrigger.addEventListener('click', function (e) {
-            e.stopPropagation();
-            if (langMenu.hidden) openLangMenu();
-            else closeLangMenu();
-        });
-        document.addEventListener('click', function (e) {
-            if (!langMenu.hidden && !langMenu.contains(e.target) && e.target !== langTrigger) {
-                closeLangMenu();
-            }
-        });
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && !langMenu.hidden) {
-                closeLangMenu();
-                langTrigger.focus();
-            }
-        });
-    }
-
-    document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            applyLang(btn.getAttribute('data-set-lang'), true);
-            closeLangMenu();
-        });
-    });
-
-    document.querySelectorAll('[data-set-theme]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            applyTheme(btn.getAttribute('data-set-theme'), true);
-        });
-    });
-
-    if (mediaQuery && typeof mediaQuery.addEventListener === 'function') {
-        mediaQuery.addEventListener('change', function () {
-            var curMode = document.documentElement.getAttribute('data-theme-mode') || 'system';
-            if (curMode === 'system') applyTheme('system', false);
-        });
-    }
-
-    var initialLang = 'ar';
-    var initialTheme = 'system';
-    try {
-        var params = new URLSearchParams(window.location.search);
-        var q = (params.get('lang') || '').toLowerCase();
-        var storedLang = (localStorage.getItem('wellness_site_lang') || '').toLowerCase();
-        if (SUPPORTED.indexOf(q) >= 0) initialLang = q;
-        else if (SUPPORTED.indexOf(storedLang) >= 0) initialLang = storedLang;
-
-        var storedTheme = (localStorage.getItem('wellness_site_theme') || '').toLowerCase();
-        if (THEMES.indexOf(storedTheme) >= 0) initialTheme = storedTheme;
-    } catch (e) {}
-
-    applyTheme(initialTheme, false);
-    applyLang(initialLang, false);
-})();
-</script>
+</div></section></main><footer><div class="w"><span>© Freedeveloper</span>
+<nav class="fl"><a href="./index.html" data-i="back">العودة إلى الرئيسية</a><a href="mailto:freedeveloperapp17@gmail.com">freedeveloperapp17@gmail.com</a></nav></div></footer>
+<button class="totop" id="totop" data-ia="top" aria-label="Back to top"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true"><button id="lbx-x" aria-label="Close">✕</button><img id="lbx-i" src="" alt=""></div><script src="./assets/site.js"></script>
 </body>
 </html>
