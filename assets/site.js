@@ -34,8 +34,9 @@ $("#lbx-x").onclick=lbx.onclick=function(){lbx.classList.remove("open")};
 /* version + APK */
 function safeDl(s){try{var u=new URL(String(s||"").trim());if(u.protocol==="https:"&&u.hostname==="github.com"&&!u.username&&!u.password&&(!u.port||u.port==="443"))return u.href}catch(e){}return""}
 function apply(d){if(!d)return;if(d.version||d.versionName){ver="v"+String(d.version||d.versionName).replace(/^v/i,"")}
-if(d.size||d.apkSize){var z=$("#apk-meta");if(z)z.textContent=(d.size||d.apkSize)}
-if(d.sha256){var h=$("#sha-meta");if(h)h.textContent=String(d.sha256)}
+var z=$("#apk-meta"),zl=$("[data-i=apkSizeLabel]");
+if(d.size||d.apkSize){if(z)z.textContent=(d.size||d.apkSize)}else{if(z)z.style.display="none";if(zl)zl.style.display="none"}
+if(d.sha256){var h=$("#sha-meta"),full=String(d.sha256).trim();if(h){h.textContent=full.length>18?full.slice(0,8)+"…"+full.slice(-8):full;h.title=full;h.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(full)}}}
 var rm=$(".release-meta");if(rm&&(d.size||d.apkSize||d.sha256))rm.classList.add("on");
 var dl=safeDl(d.downloadUrl);if(dl)$$(".dl").forEach(function(a){a.href=dl});showVer()}
 if($("#ver")){fetch("./version.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(apply).catch(function(){showVer()})}
