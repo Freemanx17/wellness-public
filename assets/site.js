@@ -39,7 +39,7 @@ if(d.size||d.apkSize){if(z)z.textContent=(d.size||d.apkSize)}else{if(z)z.style.d
 if(d.sha256){var h=$("#sha-meta"),full=String(d.sha256).trim();if(h){h.textContent=full.length>18?full.slice(0,8)+"…"+full.slice(-8):full;h.title=full;h.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(full)}}}
 var rm=$(".release-meta");if(rm&&(d.size||d.apkSize||d.sha256))rm.classList.add("on");
 var dl=safeDl(d.downloadUrl);if(dl)$$(".dl").forEach(function(a){a.href=dl});showVer()}
-if($("#ver")){fetch("./version.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(apply).catch(function(){showVer()})}
+if($("#ver")){fetch("./version.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch("https://freemanx17.github.io/wellness-public/version.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})}).then(apply).catch(function(){showVer()})}
 /* sticky download bar */
 var sb=$("#sb");
 if(sb&&"IntersectionObserver"in window&&$(".hero .cta")&&$(".end .cta")){
