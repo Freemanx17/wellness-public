@@ -60,21 +60,29 @@
                 <li><code>IndexedDB</code> (قواعد البيانات المحلية <code>wellness_db</code> و <code>wellness_media</code> و <code>wellness_ordonnance</code> و <code>wellness_drug_guide</code>) لنسخ الأمان المحلية، الصور، الوصفات الطبية المعزولة، ودليل الأدوية دون اتصال بالإنترنت.</li>
             </ul>
             <p>لا نجمع ولا نبيع ولا نشارك أي بيانات صحية أو شخصية مع أي جهة خارجية.</p>
+            <p>على Android، يضبط التطبيق <code>allowBackup=false</code> ويستبعد بياناته من النسخ الاحتياطي السحابي التلقائي ومن النقل المباشر من جهاز إلى جهاز. لذلك، عند تغيير الهاتف، يجب إنشاء نسخة Wellness الاحتياطية المشفّرة يدوياً من داخل التطبيق والاحتفاظ بها في مكان آمن ثم استعادتها على الجهاز الجديد؛ لن تنتقل البيانات تلقائياً مع حساب Google أو أداة نقل الجهاز.</p>
+            <p>رمز PIN الاختياري هو قفل لواجهة التطبيق فقط، وليس تشفيراً للبيانات الصحية المخزّنة على الجهاز. تحمي نسخة Wellness المشفّرة ملف النسخة الاحتياطية بكلمة سر تختارها، لكنها لا تحوّل قاعدة البيانات المحلية نفسها إلى تخزين مشفّر.</p>
 
-            <h2>2. الاتصالات الاختيارية بالإنترنت</h2>
-            <p>يعمل التطبيق بشكل كامل دون إنترنت. ولا تُجرى طلبات شبكة للقراءة فقط إلا في حالتين اختياريتين:</p>
+            <h2>2. الاتصالات بالإنترنت</h2>
+            <p>يعمل التطبيق دون إنترنت لمعظم وظائفه. عند فتح التطبيق، يتحقق تلقائياً من تحديثات التطبيق بقراءة ملف <code>version.json</code> العام على GitHub Pages. لا يرسل هذا الطلب بياناتك الصحية أو أدويتك، لكن GitHub يرى بالضرورة عنوان IP الخاص باتصالك ووكيل المستخدم (User-Agent) وتوقيت الطلب، كما يحدث مع أي طلب ويب.</p>
             <ul>
-                <li><strong>التحقق من تحديثات التطبيق:</strong> قراءة ملف <code>version.json</code> العام للتحقق من توفر إصدار أحدث من التطبيق، دون إرسال أي بيانات تعريفية أو صحية.</li>
-                <li><strong>تحديث دليل الأدوية (اختياري):</strong> تحميل حزمة الدليل الموقّعة رقمياً من <code>drug-guide/latest.json</code> عند تفعيل وحدة دليل الأدوية.</li>
+                <li><strong>تنزيل تحديث APK:</strong> لا يُنزَّل ملف APK إلا عندما تطلب التحديث صراحة داخل التطبيق؛ عندها يتصل التطبيق بـGitHub لتنزيل الملف الرسمي والتحقق منه قبل فتح مثبّت Android.</li>
+                <li><strong>تحديث دليل الأدوية (اختياري):</strong> تحميل حزمة الدليل الموقّعة رقمياً من <code>drug-guide/latest.json</code> عند تفعيل وحدة دليل الأدوية أو طلب تحديثها.</li>
             </ul>
 
             <h2>3. النسخ الاحتياطي المشفّر وتصدير التقارير</h2>
-            <p>يمكنك اختيارياً إنشاء كود نسخ احتياطي أو تصدير ملف JSON (مع خيار التشفير بكلمة سر محلياً عبر WebCrypto) أو مشاركة تقرير طبي مع طبيبك. تبقى هذه الملفات تحت سيطرتك الكاملة ولا تُرسل إلا عبر التطبيق الذي تختاره بنفسك.</p>
+            <p>يمكنك اختيارياً إنشاء نسخة احتياطية مشفّرة بكلمة سر محلياً عبر WebCrypto أو تصدير ملف JSON أو مشاركة تقرير طبي مع طبيبك. النسخة المشفّرة اليدوية هي الطريقة المعتمدة لنقل بياناتك عند تغيير الهاتف، لأن النسخ السحابي التلقائي والنقل المباشر بين الأجهزة معطّلان. تبقى هذه الملفات تحت سيطرتك الكاملة ولا تُرسل إلا عبر التطبيق الذي تختاره بنفسك؛ احتفظ بكلمة سر النسخة المشفّرة، فلا يمكننا استرجاعها.</p>
 
-            <h2>4. الأذونات الاختيارية على الجهاز</h2>
+            <h2>4. أذونات Android</h2>
+            <p>قد يعلن التطبيق الأذونات التالية، ولا يستعملها إلا للغرض المذكور:</p>
             <ul>
-                <li><strong>الإشعارات والمنبّهات الدقيقة ومنبّه ملء الشاشة:</strong> تُستخدم حصرياً لتذكيرك بمواعيد أدويتك ومواعيدك الطبية محلياً على جهازك.</li>
-                <li><strong>الكاميرا ومعرض الصور (اختياري):</strong> تُستخدم فقط لمسح باركود/نص علبة الدواء محلياً على الجهاز أو لإرفاق صور لأدويتك ووصفاتك وملاحظاتك بعد معاينتها وقصّها. لا يتم رفع الصور إلى أي خادم.</li>
+                <li><strong>الإنترنت:</strong> فحص التحديث التلقائي، تنزيل APK عند طلبك، وتحديث دليل الأدوية الاختياري.</li>
+                <li><strong>الإشعارات والمنبّهات الدقيقة ومنبّه ملء الشاشة:</strong> تذكيرك بمواعيد الأدوية والمواعيد الطبية محلياً.</li>
+                <li><strong>الظهور فوق التطبيقات الأخرى (اختياري):</strong> قد يُطلب لمساعدة منبّه الجرعة على الظهور فوق تطبيق آخر؛ لا يرسم التطبيق نافذة عائمة فوق تطبيقاتك.</li>
+                <li><strong>بدء التشغيل بعد إعادة إقلاع الجهاز:</strong> إعادة جدولة المنبّهات المحلية بعد إعادة تشغيل الهاتف أو تحديث التطبيق.</li>
+                <li><strong>الاهتزاز وإبقاء الجهاز مستيقظاً لحظة المنبّه:</strong> تنبيهك صوتياً وبالاهتزاز عند حلول جرعة أو موعد.</li>
+                <li><strong>الكاميرا (اختياري):</strong> مسح باركود/نص علبة الدواء محلياً أو تصوير دواء أو وصفة بعد تأكيدك. اختيار صورة موجودة يتم عبر منتقي صور النظام؛ لا تُرفع الصور إلى أي خادم.</li>
+                <li><strong>تثبيت التطبيقات (اختياري):</strong> فتح مثبّت Android لملف APK الرسمي الذي طلبت تنزيله من داخل التطبيق.</li>
             </ul>
 
             <h2>5. حقوقك في حذف البيانات</h2>
@@ -111,21 +119,29 @@
                 <li><code>IndexedDB</code> (<code>wellness_db</code>, <code>wellness_media</code>, <code>wellness_ordonnance</code> et <code>wellness_drug_guide</code>) pour la copie locale de sécurité, les photos, les ordonnances isolées et le guide des médicaments hors ligne.</li>
             </ul>
             <p>Nous ne collectons, ne vendons et ne partageons aucune donnée personnelle ou de santé avec des tiers.</p>
+            <p>Sur Android, l’application définit <code>allowBackup=false</code> et exclut ses données de la sauvegarde cloud automatique et du transfert direct d’appareil à appareil. Lors d’un changement de téléphone, vous devez donc créer manuellement une sauvegarde Wellness chiffrée dans l’application, la conserver en lieu sûr, puis la restaurer sur le nouvel appareil ; les données ne seront pas transférées automatiquement par un compte Google ou un outil de migration.</p>
+            <p>Le code PIN optionnel verrouille uniquement l’interface de l’application ; il ne chiffre pas les données de santé stockées sur l’appareil. La sauvegarde Wellness chiffrée protège le fichier de sauvegarde avec le mot de passe que vous choisissez, sans transformer la base locale elle-même en stockage chiffré.</p>
 
-            <h2>2. Requêtes réseau optionnelles (lecture seule)</h2>
-            <p>Wellness fonctionne entièrement hors ligne. Deux requêtes réseau en lecture seule peuvent avoir lieu sans envoyer aucune donnée personnelle :</p>
+            <h2>2. Connexions Internet</h2>
+            <p>La plupart des fonctions de Wellness marchent hors ligne. À l’ouverture, l’application vérifie automatiquement les mises à jour en lisant le fichier public <code>version.json</code> sur GitHub Pages. Cette requête n’envoie ni vos données de santé ni vos médicaments, mais GitHub voit nécessairement l’adresse IP de votre connexion, votre User-Agent et l’heure de la requête, comme pour toute requête Web.</p>
             <ul>
-                <li><strong>Mises à jour de l’application :</strong> consultation du fichier public <code>version.json</code> pour vérifier si une nouvelle version APK est disponible.</li>
-                <li><strong>Guide des médicaments (optionnel) :</strong> téléchargement du pack signé depuis <code>drug-guide/latest.json</code> uniquement si le module est activé.</li>
+                <li><strong>Téléchargement d’un APK de mise à jour :</strong> aucun APK n’est téléchargé avant votre demande explicite dans l’application ; l’application contacte alors GitHub pour télécharger le fichier officiel et le vérifier avant d’ouvrir l’installateur Android.</li>
+                <li><strong>Guide des médicaments (optionnel) :</strong> téléchargement du pack signé depuis <code>drug-guide/latest.json</code> si le module est activé ou si vous demandez sa mise à jour.</li>
             </ul>
 
             <h2>3. Sauvegardes chiffrées et exportations</h2>
-            <p>Vous pouvez générer un code de sauvegarde, exporter un fichier JSON (avec chiffrement local par mot de passe en option) ou partager un rapport médical. Ces fichiers sont créés localement et partagés uniquement lorsque vous le décidez.</p>
+            <p>Vous pouvez créer une sauvegarde chiffrée par mot de passe localement via WebCrypto, exporter un fichier JSON ou partager un rapport médical. La sauvegarde chiffrée manuelle est la méthode prévue pour changer de téléphone, car la sauvegarde cloud automatique et le transfert direct entre appareils sont désactivés. Ces fichiers sont créés localement et partagés uniquement lorsque vous le décidez ; conservez le mot de passe de la sauvegarde chiffrée, car nous ne pouvons pas le récupérer.</p>
 
-            <h2>4. Autorisations optionnelles de l’appareil</h2>
+            <h2>4. Autorisations Android</h2>
+            <p>L’application peut déclarer les autorisations suivantes, utilisées uniquement aux fins indiquées :</p>
             <ul>
-                <li><strong>Notifications, alarmes exactes et alarme plein écran :</strong> utilisées uniquement pour vos rappels locaux de médicaments et rendez-vous.</li>
-                <li><strong>Appareil photo / Galerie (optionnel) :</strong> utilisés localement pour scanner une boîte de médicament ou joindre une photo/ordonnance après recadrage explicite. Aucune image n’est envoyée en ligne.</li>
+                <li><strong>Internet :</strong> vérification automatique des mises à jour, téléchargement d’APK à votre demande et mise à jour optionnelle du guide.</li>
+                <li><strong>Notifications, alarmes exactes et alarme plein écran :</strong> rappels locaux de médicaments et rendez-vous.</li>
+                <li><strong>Affichage par-dessus d’autres applications (optionnel) :</strong> peut être demandé pour aider l’alarme de dose à apparaître au-dessus d’une autre application ; Wellness ne dessine pas de fenêtre flottante sur vos applications.</li>
+                <li><strong>Démarrage après redémarrage de l’appareil :</strong> reprogrammation des alarmes locales après un redémarrage ou une mise à jour de l’application.</li>
+                <li><strong>Vibration et maintien éveillé au moment de l’alarme :</strong> vous alerter par le son et la vibration à l’heure d’une dose ou d’un rendez-vous.</li>
+                <li><strong>Appareil photo (optionnel) :</strong> scanner localement une boîte ou photographier un médicament/une ordonnance après votre confirmation. Le choix d’une image existante passe par le sélecteur système ; aucune image n’est envoyée en ligne.</li>
+                <li><strong>Installation d’applications (optionnel) :</strong> ouvrir l’installateur Android pour l’APK officiel que vous avez demandé de télécharger dans l’application.</li>
             </ul>
 
             <h2>5. Vos droits de suppression des données</h2>
@@ -162,21 +178,29 @@
                 <li><code>IndexedDB</code> (<code>wellness_db</code>, <code>wellness_media</code>, <code>wellness_ordonnance</code>, and <code>wellness_drug_guide</code>) for resilient local mirroring, box photos, isolated prescription storage, and the offline drug guide.</li>
             </ul>
             <p>We do not collect, sell, transmit, or share your health or personal data with any third party.</p>
+            <p>On Android, the app sets <code>allowBackup=false</code> and excludes its data from automatic cloud backup and direct device-to-device transfer. When changing phones, you must therefore create an encrypted Wellness backup manually inside the app, keep it somewhere safe, and restore it on the new device; your data will not move automatically through a Google account or device migration tool.</p>
+            <p>The optional PIN is an app-interface lock only; it does not encrypt the health data stored on the device. An encrypted Wellness backup protects the backup file with a password you choose, but it does not turn the local database itself into encrypted storage.</p>
 
-            <h2>2. Optional Read-Only Network Requests</h2>
-            <p>Wellness is designed to work completely offline. Only two optional read-only requests are ever made, and neither transmits any personal or health information:</p>
+            <h2>2. Internet Connections</h2>
+            <p>Most Wellness features work offline. When the app opens, it automatically checks for app updates by reading the public <code>version.json</code> file on GitHub Pages. This request does not send your health data or medications, but GitHub necessarily sees your connection IP address, User-Agent, and request time, as with any web request.</p>
             <ul>
-                <li><strong>App Update Checks:</strong> fetching the static <code>version.json</code> manifest to check if a newer app release is available.</li>
-                <li><strong>Drug Guide Updates (Optional):</strong> downloading the signed offline drug-guide pack from <code>drug-guide/latest.json</code> when the Drug Guide module is enabled.</li>
+                <li><strong>Update APK downloads:</strong> no APK is downloaded until you explicitly request an update inside the app; the app then contacts GitHub to download the official file and verify it before opening the Android installer.</li>
+                <li><strong>Drug Guide Updates (Optional):</strong> downloading the signed offline drug-guide pack from <code>drug-guide/latest.json</code> when the Drug Guide module is enabled or you request an update.</li>
             </ul>
 
             <h2>3. Optional Encrypted Backups &amp; Exports</h2>
-            <p>You may export backup codes, JSON files (with optional client-side password encryption), or doctor summary reports. All exports are generated locally on your device and are only shared via apps you explicitly choose.</p>
+            <p>You may create a password-encrypted backup locally with WebCrypto, export JSON files, or share doctor summary reports. The manual encrypted backup is the intended way to move your data when changing phones, because automatic cloud backup and direct device-to-device transfer are disabled. All exports are generated locally and are only shared via apps you explicitly choose; keep the encrypted backup password safe, because we cannot recover it.</p>
 
-            <h2>4. Optional Device Permissions</h2>
+            <h2>4. Android Permissions</h2>
+            <p>The app may declare the following permissions, used only for the stated purposes:</p>
             <ul>
-                <li><strong>Notifications, Exact Alarms &amp; Full-Screen Intent:</strong> used solely to deliver local medication and appointment reminders on time.</li>
-                <li><strong>Camera &amp; Photo Library (Optional):</strong> used on-device to scan medication packaging or attach cropped photos and prescriptions after your explicit confirmation. Photos are never uploaded.</li>
+                <li><strong>Internet:</strong> automatic update checks, APK downloads at your request, and optional drug-guide updates.</li>
+                <li><strong>Notifications, Exact Alarms &amp; Full-Screen Intent:</strong> local medication and appointment reminders.</li>
+                <li><strong>Display over other apps (Optional):</strong> may be requested to help a dose alarm appear over another app; Wellness does not draw a floating window over your apps.</li>
+                <li><strong>Run after device restart:</strong> rescheduling local alarms after the phone restarts or the app updates.</li>
+                <li><strong>Vibration and wake lock at alarm time:</strong> alerting you with sound and vibration when a dose or appointment is due.</li>
+                <li><strong>Camera (Optional):</strong> scanning medication packaging on-device or photographing a medication or prescription after your confirmation. Choosing an existing image uses the system photo picker; photos are never uploaded.</li>
+                <li><strong>Install applications (Optional):</strong> opening the Android installer for the official APK you requested inside the app.</li>
             </ul>
 
             <h2>5. Your Data Deletion Rights</h2>
