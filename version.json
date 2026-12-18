@@ -1,17 +1,17 @@
 {
-  "versionName": "1.0.26",
-  "buildNumber": 27,
-  "versionCode": 126,
+  "versionName": "1.0.36",
+  "buildNumber": 37,
+  "versionCode": 136,
   "shareUrl": "https://freemanx17.github.io/wellness-public/",
-  "downloadUrl": "https://github.com/freemanx17/wellness-public/releases/download/v1.0.26/Wellness-v1.0.26.apk",
-  "sha256": "c89bf979b2422740d1e0af38fd5031bf6a13c8329bb77f82dd7fa4333c9a07b0",
+  "downloadUrl": "https://github.com/freemanx17/wellness-public/releases/download/v1.0.36/Wellness-v1.0.36.apk",
+  "sha256": "3b1be00799578a80dfce19f0407ea88f7533942c0c60204b82278de7b6481b30",
   "privacyUrl": "https://freemanx17.github.io/wellness-public/privacy.html",
-  "publishedAt": "2026-12-17T23:02:45.162Z",
+  "publishedAt": "2026-12-18T23:17:28.606Z",
   "notes": {
     "ar": "تحديث جديد لتحسين الأداء والاستقرار في تطبيق Wellness.",
     "fr": "Nouvelle mise à jour de stabilité et de performances pour Wellness.",
     "en": "New stability, performance, and compliance update for Wellness."
   },
   "keyId": "k1",
-  "signature": "T4AYu0TdcSMlnzATMnEZDDv944QQBH2i994mTf2ud06JYkYEyk2QpQFCNyzszL5e1XRZgQS5+/5F2ziBaY8b/g=="
+  "signature": "yS/frdikMM8icL5NKPh5UhuDyYFJxzuA/n3EgGQ+lG+m8u/pJmi0gSHfFMq1MJbY2A7TiGWRlp8EDMPLCI9S4Q=="
 }
