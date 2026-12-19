@@ -5,6 +5,7 @@ var cur="ar",ver="";
 function $(s){return document.querySelector(s)}
 function $$(s){return document.querySelectorAll(s)}
 function showVer(){var e=$("#ver");if(e)e.textContent=ver?T[cur].vs+" "+ver:"GitHub Releases"}
+function updateScreenshots(l){var safe=(l==="fr"||l==="en")?l:"ar";$$("img[data-screen]").forEach(function(img){var next="./assets/screens/"+safe+"/"+img.dataset.screen+".svg";if(img.getAttribute("src")===next)return;img.onerror=function(){img.onerror=null;var fb="./assets/screens/ar/"+img.dataset.screen+".svg";if(img.getAttribute("src")!==fb)img.src=fb};img.src=next})}
 function setLang(l,persist){if(!T[l])l="ar";cur=l;var t=T[l];R.lang=l;R.dir=t.dir;
 $$("[data-i]").forEach(function(e){var v=t[e.dataset.i];if(v!==undefined)e.textContent=v});
 $$("[data-ia]").forEach(function(e){e.setAttribute("aria-label",t[e.dataset.ia])});
@@ -12,7 +13,7 @@ document.title=t.title;
 $("#lb").textContent=t.n+" ▾";
 $$(".menu button").forEach(function(b){b.setAttribute("aria-current",b.dataset.l===l)});
 $$(".policy-section").forEach(function(s){s.hidden=s.dataset.lang!==l});
-showVer();if(persist!==false)ls("w-lang",l)}
+updateScreenshots(l);showVer();if(persist!==false)ls("w-lang",l)}
 function setTheme(m){R.dataset.theme=m;$$("#theme button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.m===m)});ls("w-theme",m)}
 var lang=$("#lang"),lb=$("#lb");
 lb.onclick=function(e){e.stopPropagation();var o=lang.classList.toggle("open");lb.setAttribute("aria-expanded",o)};
